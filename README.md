@@ -13,6 +13,7 @@
 
 - 🍎 **macOS 用户** → 继续阅读本文档(以下所有步骤基于 macOS)
 - 🪟 **Windows 用户** → 跳转到 [Windows 专版指南](./docs/windows.md)
+- 📱 **iOS 用户**(iPhone / iPad)→ 跳转到 [iOS 专版指南](./docs/ios.md)
 - 🐧 **Linux 用户** → 流程类似 macOS,Tun 模式和命令略有差异
 ---
 ## 😱 你遇到过这些吗?
