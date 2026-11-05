@@ -209,13 +209,12 @@
 **机场(翻墙用)**:
 
 - [WgetCloud 全球加速](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) - Trojan 协议,IEPL 专线,稳定性佳
-- **TAG Internet** 覆盖 **133 个地区，提供 236 条线路**，适合经常需要切换地区，或想给现有机场加一条备用线路的读者。搭配本文的固定出口时，可以换一条 TAG 线路，再用 IP 查询网站确认最终出口仍是自己的美国 IP。地区和线路数量以服务后台当前列表为准。[TAG 邀请链接](https://tagss.pro/#/auth/keFKrLkg)
+- [TAG](https://tagss.pro/#/auth/keFKrLkg)覆盖 **133 个地区，提供 236 条线路**，适合经常需要切换地区，或想给现有机场加一条备用线路的读者。搭配本文的固定出口时，可以换一条 TAG 线路，再用 IP 查询网站确认最终出口仍是自己的美国 IP。地区和线路数量以服务后台当前列表为准。
 
 **VPS(做跳板用)**:
 
 - [Racknerd](https://my.racknerd.com/aff.php?aff=19430) - 年付 $10-15 特价套餐,做跳板足够 ⭐ 个人自用推荐
-- **搬瓦工（BandwagonHost）** 适合想自己管理美国 VPS 跳板的读者。可选洛杉矶等美国机房，通过 KiwiVM 面板管理服务器。选套餐时先核对机房、月流量和续费价，开通后把 VPS 的公网 IP 加入住宅代理白名单。[搬瓦工推广链接](https://bandwagonhost.com/aff.php?aff=85555)
-- [Vultr](https://www.vultr.com) - $6/月,稳定可靠
+- [搬瓦工](https://bandwagonhost.com/aff.php?aff=85555) 适合想自己管理美国 VPS 跳板的读者。可选洛杉矶等美国机房，通过 KiwiVM 面板管理服务器。选套餐时先核对机房、月流量和续费价，开通后把 VPS 的公网 IP 加入住宅代理白名单。
 
 **住宅代理(最终出口)**:
 
