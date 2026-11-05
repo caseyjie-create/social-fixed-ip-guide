@@ -8,6 +8,8 @@
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)
 ![Clash](https://img.shields.io/badge/Clash%20Verge%20Rev-supported-green.svg)
 
+**机场怎么选？** [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，已有可用订阅可以直接跳过购买。TAG 覆盖 133 个地区、236 条线路（以后台为准）；机场只负责第一跳，账号的固定出口由最后一跳的美国住宅代理提供。部分链接为邀请或推广链接，作者可能获得返佣。
+
 ---
 ## 💻 选择你的系统
 
@@ -63,27 +65,25 @@
 
 ## 💡 我自用的方案
 
-经过反复测试,我选择了下面这套组合。**目前自己在用,稳定运行**,账号再也没有被风控过。
+我自用的组合是 WgetCloud、RackNerd 和美国住宅代理。下面也列出各层的替代选择。
 
 ### 需要购买的 3 样东西
 
+机场用 **WgetCloud 或 TAG**，美国 VPS 用 **RackNerd 或搬瓦工**，最后接美国住宅代理。每层只需一个服务；已有机场或美国 VPS，可以直接沿用。
+
 #### 1️⃣ 机场订阅(负责翻墙)
 
-**我用的是 WgetCloud 全球加速**,Trojan 协议,稳定性好,美国节点对 AI 和社媒解锁支持不错。
+- [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 是我自用的机场，支持 Trojan 协议。
+- [TAG Internet](https://tagss.pro/#/auth/keFKrLkg) 适合想按地区选线路，或给现有机场准备一个备用入口的读者。切换第一跳后，可以用后文的出口验证步骤确认住宅 IP 是否保持不变。
 
-👉 **[注册 WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf)**
-
-*通过此链接注册可享新用户优惠*
-
-> 💡 其实机场不限定,任何稳定能翻墙的机场都行。我选 WgetCloud 是因为节点稳、速度快、支持 Trojan 协议。你已经有机场的话跳过这一步。
+两家选一家就可以部署。
 
 #### 2️⃣ 美国 VPS(做固定跳板)
 
 **我用的是 Racknerd 的特价 KVM VPS**,年付 $10-15,纽约/洛杉矶机房任选。配置 1GB 内存就够用,它只负责做中转,不吃资源。
 
-👉 **[注册 Racknerd](https://my.racknerd.com/aff.php?aff=19430)**
-
-*通过此链接注册,到特价页面(Black Friday Specials 或 Special Offers)即可选购 $10+ 年付套餐*
+- [RackNerd](https://my.racknerd.com/aff.php?aff=19430)：上文是我用的特价套餐，购买前请核对当前价格。
+- [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)：想自己选择美国机房、用 KiwiVM 管理跳板，可以考虑这家。选定机房后核对流量和续费价。
 
 推荐原因:
 - ✅ 便宜(一年不到 100 元人民币)
@@ -197,8 +197,8 @@
 
 ### 你需要准备
 
-- ✅ 一个**机场订阅**(用于翻墙的底层通道)→ [推荐 WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf)
-- ✅ 一台**美国 VPS**(固定 IP,建议 Racknerd 特价套餐)
+- ✅ 一个**机场订阅**(用于翻墙的底层通道)→ [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，任选其一
+- ✅ 一台有固定公网 IP 的**美国 VPS** → [RackNerd](https://my.racknerd.com/aff.php?aff=19430) 或 [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)
 - ✅ 一个**美国住宅代理 IP**(静态长效 ISP)→ [推荐 Cliproxy](https://share.cliproxy.com/share/l1bvl4pxt)
 - ✅ **Clash Verge Rev**(Mihomo 内核,支持 dialer-proxy)
 
@@ -244,6 +244,8 @@
 - **系统**:Ubuntu 22.04 LTS 64-bit
 
 #### 购买流程
+
+下列菜单以 RackNerd 为例。选择搬瓦工时，在其套餐页选择美国机房，取得服务器公网 IP 后即可接着做 SSH 和白名单配置。
 
 1. 访问 **[Racknerd 官网](https://my.racknerd.com/aff.php?aff=19430)**,进入 KVM VPS 页面
 2. 选择 KVM VPS 特价套餐(Special Offers 或 Black Friday Specials 页面)
@@ -377,6 +379,8 @@ curl -x "socks5h://YOUR_USER:YOUR_PASSWORD@<YOUR_VPS_IP>:1080" https://api.ipify
 ### 第五步:Clash Verge 配置
 
 #### 5.1 必须确认的基础设置
+
+在 Clash Verge 的「订阅」页导入 WgetCloud 或 TAG 后台提供的 Clash 订阅地址，确认能看到节点，再检查以下设置。注册邀请链接不能用作订阅地址。
 
 在 **Clash Verge → 设置** 中确认:
 
@@ -750,10 +754,12 @@ systemctl status gost
 
 | 项目 | 费用 | 频率 | 年化成本 |
 |------|------|------|----------|
-| [机场订阅(WgetCloud)](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) | ~$10-15 | 月 | ~$120-180 |
+| [机场订阅(WgetCloud)](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) / [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)（任选一家） | WgetCloud 示例：~$10-15 | 月 | ~$120-180（示例） |
 | [VPS(Racknerd 1GB)](https://my.racknerd.com/aff.php?aff=19430) | **$10-15** | **年** | **~$10-15** ⭐ |
 | [住宅代理(Cliproxy 静态 ISP)](https://share.cliproxy.com/share/l1bvl4pxt) | $3.8+ | 月 | ~$45+ |
 | **总计** | | | **~$175-240 / 年** |
+
+机场费用按 WgetCloud 示例估算。若选 TAG，请用所选套餐的实际价格替换这一项，两家不用重复计费。VPS 按 RackNerd 特价示例估算，搬瓦工请按所选套餐另算。
 
 > 💰 **每年不到 250 美元**,换来所有海外账号长期稳定运行,对于做社媒运营、跨境电商、AI 工具重度使用者来说,这笔投入回报率极高。
 
@@ -805,13 +811,13 @@ done
 
 ## 🙏 致谢与链接
 
-### 我自用的服务商
+### 服务商入口
 
-以下是我经过对比后选择自用的服务,通过我的链接注册可以获得优惠/返利,感谢支持 🙏:
+部分链接为邀请或推广链接，作者可能获得返佣。
 
-- 🛰️ **机场(翻墙)**:[WgetCloud 全球加速](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf)
+- 🛰️ **机场（任选一家）**：[WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)
 - 🏠 **美国住宅 IP**:[Cliproxy 静态长效 ISP](https://share.cliproxy.com/share/l1bvl4pxt)
-- 🖥️ **VPS(跳板)**:[Racknerd](https://my.racknerd.com/aff.php?aff=19430)(到特价页找 $10-15 年付套餐即可)
+- 🖥️ **VPS(跳板)**:[RackNerd](https://my.racknerd.com/aff.php?aff=19430) 或 [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)
 
 ### 开源项目致谢
 

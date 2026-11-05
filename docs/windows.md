@@ -8,19 +8,19 @@
  
 ## 💡 我自用的方案(Windows 也一样)
  
-无论你用 Windows 还是 macOS,**底层架构和服务商完全一致**。我自用并推荐以下三个服务商,Windows 用户同样适用:
+三层链路分别需要机场、VPS 和住宅代理。下面按用途列出选项，机场只需选一家。部分链接为邀请或推广链接，作者可能获得返佣。
  
 ### 1️⃣ 机场订阅(翻墙)
  
-**WgetCloud 全球加速** —— Trojan 协议,稳定性好,美国节点对 AI 和社媒解锁支持不错。
- 
-👉 **[注册 WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf)**
+- [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 是本文自用组合的第一跳，支持 Trojan 协议。
+- [TAG Internet](https://tagss.pro/#/auth/keFKrLkg) 适合需要更多地区可选的读者，覆盖 133 个地区、236 条线路（以服务后台为准）。两者都只负责把流量送往 VPS，最终出口仍由住宅代理提供。
  
 ### 2️⃣ 美国 VPS(固定跳板)
  
 **Racknerd 特价 KVM VPS** —— 年付 $10-15,1GB 配置足够做中转,IP 永久固定。
  
-👉 **[注册 Racknerd](https://my.racknerd.com/aff.php?aff=19430)**
+- [RackNerd](https://my.racknerd.com/aff.php?aff=19430)：上文示例使用的 VPS。
+- [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)：也可选它的美国机房做跳板。把 VPS 公网 IP 加入住宅代理白名单，后面的配置步骤相同。
  
 ### 3️⃣ 美国住宅 IP(最终出口)
  
@@ -28,7 +28,7 @@
  
 👉 **[注册 Cliproxy](https://share.cliproxy.com/share/l1bvl4pxt)**
  
-> 💡 通过以上链接注册可享受新用户优惠。如不想走推广链接,可直接搜索官网。
+> 💡 已有可用机场订阅可以沿用。
  
 ---
  
@@ -53,8 +53,8 @@
 ### 你需要
  
 - ✅ Windows 10/11(管理员权限)
-- ✅ 一个机场订阅 → 推荐 [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf)
-- ✅ 一台美国 VPS → 推荐 [Racknerd](https://my.racknerd.com/aff.php?aff=19430)
+- ✅ 一个机场订阅 → [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，任选其一
+- ✅ 一台美国 VPS → [RackNerd](https://my.racknerd.com/aff.php?aff=19430) 或 [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)
 - ✅ 一个美国住宅 IP → 推荐 [Cliproxy](https://share.cliproxy.com/share/l1bvl4pxt)
 - ✅ **Clash Verge Rev for Windows**
 ### 下载安装 Clash Verge Rev
@@ -96,7 +96,7 @@
  
 ### 第一步:购买并初始化 VPS
  
-VPS 购买流程**与 macOS 完全一致**,推荐使用 [Racknerd 特价套餐](https://my.racknerd.com/aff.php?aff=19430)(年付 $10-15)。
+VPS 购买流程**与 macOS 完全一致**。用 RackNerd 或搬瓦工都可以，从所选服务商后台取得 VPS 公网 IP。
  
 详细参考主 README 的 [第一步:购买 VPS](../README.md#第一步购买-vps) 章节。
  
@@ -233,6 +233,8 @@ $client.DownloadString("https://api.ipify.org")
  
 #### 5.1 必须确认的基础设置
  
+先在 Clash Verge 的「订阅」页导入 WgetCloud 或 TAG 后台提供的 Clash 订阅地址，确认能看到节点；不要粘贴注册邀请链接。
+
 打开 Clash Verge,点击左侧「**设置**」:
  
 - ✅ **TUN 模式**:开启(打开开关时会再次 UAC 确认)
@@ -521,24 +523,28 @@ pause
  
 ## 推荐服务商
  
-以下是我经过对比后选择自用的服务,通过我的链接注册可以获得优惠/返利,感谢支持 🙏:
+部分链接为邀请或推广链接，作者可能获得返佣。
  
 | 服务 | 推荐 | 链接 | 备注 |
 |------|------|------|------|
 | 🛰️ 机场(翻墙) | WgetCloud 全球加速 | [注册](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) | Trojan 协议,IEPL 专线 |
+| 🛰️ 机场(翻墙) | TAG Internet | [注册](https://tagss.pro/#/auth/keFKrLkg) | 地区选择多，可作第一跳或备用 |
 | 🖥️ VPS(跳板) | Racknerd | [注册](https://my.racknerd.com/aff.php?aff=19430) | 年付 $10-15 特价 |
+| 🖥️ VPS(跳板) | 搬瓦工 | [套餐](https://bandwagonhost.com/aff.php?aff=85555) | 可选美国机房，KiwiVM 管理 |
 | 🏠 美国住宅 IP | Cliproxy 静态长效 ISP | [注册](https://share.cliproxy.com/share/l1bvl4pxt) | $3.8 起/月 ⭐ |
  
-> 通过推广链接注册不会给你带来任何额外费用,反而会让你享受到新用户优惠或返利。如不想走推广链接,可直接搜索访问服务商官网。
+> 价格和优惠以服务商结算页为准。
  
 ### 成本估算
  
 | 项目 | 费用 | 频率 | 年化成本 |
 |------|------|------|----------|
-| [WgetCloud 机场](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) | ~$10-15 | 月 | ~$120-180 |
+| [WgetCloud 机场](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) / [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)（任选一家） | WgetCloud 示例：~$10-15 | 月 | ~$120-180（示例） |
 | [Racknerd VPS](https://my.racknerd.com/aff.php?aff=19430) | **$10-15** | **年** | **~$10-15** ⭐ |
 | [Cliproxy 住宅代理](https://share.cliproxy.com/share/l1bvl4pxt) | $3.8+ | 月 | ~$45+ |
 | **总计** | | | **~$175-240 / 年** |
+
+机场费用按 WgetCloud 示例估算。若选 TAG，请用所选套餐的实际价格替换这一项，两家不用重复计费。VPS 按 RackNerd 特价示例估算，搬瓦工请按所选套餐另算。
  
 ---
  

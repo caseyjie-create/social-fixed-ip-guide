@@ -8,19 +8,19 @@
 
 ## 💡 我自用的方案(iOS 也一样)
 
-无论你用 iOS、Mac 还是 Windows,**底层架构和服务商完全一致**。我自用并推荐以下三个服务商:
+三层链路分别需要机场、VPS 和住宅代理。下面按用途列出选项，机场只需选一家。部分链接为邀请或推广链接，作者可能获得返佣。
 
 ### 1️⃣ 机场订阅(翻墙)
 
-**WgetCloud 全球加速** —— Trojan 协议,稳定性好,美国节点对 AI 和社媒解锁支持不错。
-
-👉 **[注册 WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf)**
+- [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 是本文自用组合的第一跳，支持 Trojan 协议。
+- [TAG Internet](https://tagss.pro/#/auth/keFKrLkg) 适合需要更多地区可选的读者，覆盖 133 个地区、236 条线路（以服务后台为准）。两者都只负责把流量送往 VPS，最终出口仍由住宅代理提供。
 
 ### 2️⃣ 美国 VPS(固定跳板)
 
 **Racknerd 特价 KVM VPS** —— 年付 $10-15,1GB 配置足够做中转,IP 永久固定。
 
-👉 **[注册 Racknerd](https://my.racknerd.com/aff.php?aff=19430)**
+- [RackNerd](https://my.racknerd.com/aff.php?aff=19430)：上文示例使用的 VPS。
+- [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)：也可选它的美国机房做跳板。把 VPS 公网 IP 加入住宅代理白名单，后面的配置步骤相同。
 
 ### 3️⃣ 美国住宅 IP(最终出口)
 
@@ -73,8 +73,8 @@ iOS 上能搭建链式代理(`dialer-proxy`)的客户端不多。**iOS 的核心
 
 - ✅ iPhone(iOS 15+)或 iPad
 - ✅ **国区以外的 Apple ID**(Stash 仅在美区、港区等部分区域上架)
-- ✅ 一个机场订阅 → 推荐 [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf)
-- ✅ 一台美国 VPS → 推荐 [Racknerd](https://my.racknerd.com/aff.php?aff=19430)
+- ✅ 一个机场订阅 → [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，任选其一
+- ✅ 一台美国 VPS → [RackNerd](https://my.racknerd.com/aff.php?aff=19430) 或 [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)
 - ✅ 一个美国住宅 IP → 推荐 [Cliproxy](https://share.cliproxy.com/share/l1bvl4pxt)
 - ✅ GitHub 账号(用来托管覆写文件 Gist,免费)
 
@@ -84,7 +84,7 @@ iOS 上能搭建链式代理(`dialer-proxy`)的客户端不多。**iOS 的核心
 
 ### 第一步:购买并初始化 VPS
 
-VPS 购买和初始化流程**与 macOS 完全一致**,推荐使用 [Racknerd 特价套餐](https://my.racknerd.com/aff.php?aff=19430)(年付 $10-15)。
+VPS 购买和初始化流程**与 macOS 完全一致**。用 RackNerd 或搬瓦工都可以，从所选服务商后台取得 VPS 公网 IP。
 
 详细参考主 README 的 [第一步:购买 VPS](../README.md#第一步购买-vps) 章节,**这一步需要用电脑 SSH 到 VPS 操作**,iPhone 自带的终端 App 不便利,建议直接在 Mac/Windows 上完成。
 
@@ -130,8 +130,8 @@ VPS 购买和初始化流程**与 macOS 完全一致**,推荐使用 [Racknerd �
 
 1. 打开 Stash → 底部「**配置**」标签
 2. 右上角 **+** → **从 URL 添加**
-3. 粘贴 WgetCloud 订阅链接
-4. 名称填:`WgetCloud`
+3. 粘贴 WgetCloud 或 TAG 后台复制的 Clash 订阅地址（不是注册邀请链接）
+4. 名称填:`Airport-FixedIP`
 5. 等待下载完成,显示流量信息说明成功
 
 ---
@@ -238,7 +238,7 @@ https://gist.githubusercontent.com/your_username/xxxx/raw/yyyy/stash-override.ya
 #### 5.2 在 Stash 配置覆写
 
 1. Stash 主页 → 底部「**配置**」标签
-2. 找到你的 `WgetCloud` 配置 → 进入详情
+2. 找到你的 `Airport-FixedIP` 配置 → 进入详情
 3. 找到「**覆写**」(Override)选项
 4. **粘贴刚才复制的 Gist Raw URL**
 5. 保存
@@ -251,7 +251,7 @@ https://gist.githubusercontent.com/your_username/xxxx/raw/yyyy/stash-override.ya
 
 #### 6.1 启用配置
 
-1. Stash 主页 → 点击你的 `WgetCloud` 配置(打勾)
+1. Stash 主页 → 点击你的 `Airport-FixedIP` 配置(打勾)
 2. 主页顶部的**主开关** → **打开**
 3. 第一次会弹「**添加 VPN 配置**」→ 允许 → 输入 iPhone 密码
 
@@ -403,15 +403,17 @@ iOS **没有系统代理和 Tun 之分**,所有代理都通过 VPN 接口实现,
 
 ## 推荐服务商
 
-以下是我经过对比后选择自用的服务,通过我的链接注册可以获得优惠/返利,感谢支持 🙏:
+部分链接为邀请或推广链接，作者可能获得返佣。
 
 | 服务 | 推荐 | 链接 | 备注 |
 |------|------|------|------|
 | 🛰️ 机场(翻墙) | WgetCloud 全球加速 | [注册](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) | Trojan 协议,IEPL 专线 |
+| 🛰️ 机场(翻墙) | TAG Internet | [注册](https://tagss.pro/#/auth/keFKrLkg) | 地区选择多，可作第一跳或备用 |
 | 🖥️ VPS(跳板) | Racknerd | [注册](https://my.racknerd.com/aff.php?aff=19430) | 年付 $10-15 特价 |
+| 🖥️ VPS(跳板) | 搬瓦工 | [套餐](https://bandwagonhost.com/aff.php?aff=85555) | 可选美国机房，KiwiVM 管理 |
 | 🏠 美国住宅 IP | Cliproxy 静态长效 ISP | [注册](https://share.cliproxy.com/share/l1bvl4pxt) | $3.8 起/月 ⭐ |
 
-> 通过推广链接注册不会给你带来任何额外费用,反而会让你享受到新用户优惠或返利。
+> 价格和优惠以服务商结算页为准。
 
 ### iOS 平台额外成本
 

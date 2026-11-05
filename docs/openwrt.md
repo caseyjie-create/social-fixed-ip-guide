@@ -30,19 +30,19 @@
 
 ## 💡 我自用的方案(路由器也一样)
 
-无论你用路由器、Android、iOS、Mac 还是 Windows,**底层架构和服务商完全一致**。我自用并推荐以下三个服务商:
+三层链路分别需要机场、VPS 和住宅代理。下面按用途列出选项，机场只需选一家。部分链接为邀请或推广链接，作者可能获得返佣。
 
 ### 1️⃣ 机场订阅(翻墙)
 
-**WgetCloud 全球加速** —— Trojan 协议,稳定性好,美国节点对 AI 和社媒解锁支持不错。
-
-👉 **[注册 WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf)**
+- [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 是本文自用组合的第一跳，支持 Trojan 协议。
+- [TAG Internet](https://tagss.pro/#/auth/keFKrLkg) 适合需要更多地区可选的读者，覆盖 133 个地区、236 条线路（以服务后台为准）。两者都只负责把流量送往 VPS，最终出口仍由住宅代理提供。
 
 ### 2️⃣ 美国 VPS(固定跳板)
 
 **Racknerd 特价 KVM VPS** —— 年付 $10-15,1GB 配置足够做中转,IP 永久固定。
 
-👉 **[注册 Racknerd](https://my.racknerd.com/aff.php?aff=19430)**
+- [RackNerd](https://my.racknerd.com/aff.php?aff=19430)：上文示例使用的 VPS。
+- [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)：也可选它的美国机房做跳板。把 VPS 公网 IP 加入住宅代理白名单，后面的配置步骤相同。
 
 ### 3️⃣ 美国住宅 IP(最终出口)
 
@@ -50,7 +50,7 @@
 
 👉 **[注册 Cliproxy](https://share.cliproxy.com/share/l1bvl4pxt)**
 
-> 💡 通过以上链接注册可享受新用户优惠/返利。如不想走推广链接,可直接搜索官网。
+> 💡 已有可用机场订阅可以沿用。
 
 ---
 
@@ -107,8 +107,8 @@
 
 ### 软件 / 服务
 
-- ✅ 一个机场订阅 → 推荐 [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf)
-- ✅ 一台美国 VPS → 推荐 [Racknerd](https://my.racknerd.com/aff.php?aff=19430)
+- ✅ 一个机场订阅 → [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，任选其一
+- ✅ 一台美国 VPS → [RackNerd](https://my.racknerd.com/aff.php?aff=19430) 或 [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)
 - ✅ 一个美国住宅 IP → 推荐 [Cliproxy](https://share.cliproxy.com/share/l1bvl4pxt)
 - ✅ GitHub 账号(用于托管链式代理覆写文件,免费)
 
@@ -269,8 +269,8 @@ OpenClash 0.46.150+ 支持**远程覆写文件**,这是注入链式代理配置�
 进入 **服务 → OpenClash → 配置订阅**:
 
 1. 点 **添加**
-2. **配置文件名**:`WgetCloud`
-3. **订阅地址**:粘贴 WgetCloud 订阅链接
+2. **配置文件名**:`Airport-FixedIP`
+3. **订阅地址**:粘贴 WgetCloud 或 TAG 后台复制的 Clash 订阅地址（不是注册邀请链接）
 4. ✅ 勾选 **在线订阅转换**(把各种协议统一转为 Clash 格式)
 5. **订阅转换模板**:选一个带分流规则的模板
 6. ✅ 启用 **添加 Emoji**、**UDP 支持**
@@ -360,7 +360,7 @@ rules:
 1. 填入刚才的 Gist Raw URL
 2. 保存
 
-> 💡 不同 OpenClash 版本菜单位置略有不同。如果你的版本没有「远程覆写」入口,可以**直接编辑配置文件**:进入 **配置文件** → 选中你的 `WgetCloud` 配置 → 编辑,把上面那段 YAML 的内容**手动插入**到对应的 `proxies` / `proxy-groups` / `rules` 段落(参考 Android 文档的手动插入方法)。
+> 💡 不同 OpenClash 版本菜单位置略有不同。如果你的版本没有「远程覆写」入口,可以**直接编辑配置文件**:进入 **配置文件** → 选中你的 `Airport-FixedIP` 配置 → 编辑,把上面那段 YAML 的内容**手动插入**到对应的 `proxies` / `proxy-groups` / `rules` 段落(参考 Android 文档的手动插入方法)。
 
 #### 5.4 启动 OpenClash
 
@@ -535,24 +535,28 @@ OpenClash 没设置开机自启,或内核没加载。检查:
 
 ## 推荐服务商
 
-以下是我经过对比后选择自用的服务,通过我的链接注册可以获得优惠/返利,感谢支持 🙏:
+部分链接为邀请或推广链接，作者可能获得返佣。
 
 | 服务 | 推荐 | 链接 | 备注 |
 |------|------|------|------|
 | 🛰️ 机场(翻墙) | WgetCloud 全球加速 | [注册](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) | Trojan 协议,IEPL 专线 |
+| 🛰️ 机场(翻墙) | TAG Internet | [注册](https://tagss.pro/#/auth/keFKrLkg) | 地区选择多，可作第一跳或备用 |
 | 🖥️ VPS(跳板) | Racknerd | [注册](https://my.racknerd.com/aff.php?aff=19430) | 年付 $10-15 特价 |
+| 🖥️ VPS(跳板) | 搬瓦工 | [套餐](https://bandwagonhost.com/aff.php?aff=85555) | 可选美国机房，KiwiVM 管理 |
 | 🏠 美国住宅 IP | Cliproxy 静态长效 ISP | [注册](https://share.cliproxy.com/share/l1bvl4pxt) | $3.8 起/月 ⭐ |
 
-> 通过推广链接注册不会给你带来任何额外费用,反而会让你享受到新用户优惠或返利。
+> 价格和优惠以服务商结算页为准。
 
 ### 成本估算
 
 | 项目 | 费用 | 频率 | 年化成本 |
 |------|------|------|----------|
-| [WgetCloud 机场](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) | ~$10-15 | 月 | ~$120-180 |
+| [WgetCloud 机场](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) / [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)（任选一家） | WgetCloud 示例：~$10-15 | 月 | ~$120-180（示例） |
 | [Racknerd VPS](https://my.racknerd.com/aff.php?aff=19430) | **$10-15** | **年** | **~$10-15** ⭐ |
 | [Cliproxy 住宅代理](https://share.cliproxy.com/share/l1bvl4pxt) | $3.8+ | 月 | ~$45+ |
 | **总计** | | | **~$175-240 / 年** |
+
+机场费用按 WgetCloud 示例估算。若选 TAG，请用所选套餐的实际价格替换这一项，两家不用重复计费。VPS 按 RackNerd 特价示例估算，搬瓦工请按所选套餐另算。
 
 > 💡 旁路由方案**一份订阅服务全屋共享**,相比每台设备单独买,多设备家庭更划算。
 

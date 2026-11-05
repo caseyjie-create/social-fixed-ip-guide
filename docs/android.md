@@ -8,19 +8,19 @@
 
 ## 💡 我自用的方案(Android 也一样)
 
-无论你用 Android、iOS、Mac 还是 Windows,**底层架构和服务商完全一致**。我自用并推荐以下三个服务商:
+三层链路分别需要机场、VPS 和住宅代理。下面按用途列出选项，机场只需选一家。部分链接为邀请或推广链接，作者可能获得返佣。
 
 ### 1️⃣ 机场订阅(翻墙)
 
-**WgetCloud 全球加速** —— Trojan 协议,稳定性好,美国节点对 AI 和社媒解锁支持不错。
-
-👉 **[注册 WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf)**
+- [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 是本文自用组合的第一跳，支持 Trojan 协议。
+- [TAG Internet](https://tagss.pro/#/auth/keFKrLkg) 适合需要更多地区可选的读者，覆盖 133 个地区、236 条线路（以服务后台为准）。两者都只负责把流量送往 VPS，最终出口仍由住宅代理提供。
 
 ### 2️⃣ 美国 VPS(固定跳板)
 
 **Racknerd 特价 KVM VPS** —— 年付 $10-15,1GB 配置足够做中转,IP 永久固定。
 
-👉 **[注册 Racknerd](https://my.racknerd.com/aff.php?aff=19430)**
+- [RackNerd](https://my.racknerd.com/aff.php?aff=19430)：上文示例使用的 VPS。
+- [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)：也可选它的美国机房做跳板。把 VPS 公网 IP 加入住宅代理白名单，后面的配置步骤相同。
 
 ### 3️⃣ 美国住宅 IP(最终出口)
 
@@ -73,8 +73,8 @@ Android 上能搭建链式代理(`dialer-proxy`)的客户端有几个,**只有�
 ### 你需要
 
 - ✅ Android 手机或平板(Android 7.0+,主流手机都满足)
-- ✅ 一个机场订阅 → 推荐 [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf)
-- ✅ 一台美国 VPS → 推荐 [Racknerd](https://my.racknerd.com/aff.php?aff=19430)
+- ✅ 一个机场订阅 → [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，任选其一
+- ✅ 一台美国 VPS → [RackNerd](https://my.racknerd.com/aff.php?aff=19430) 或 [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)
 - ✅ 一个美国住宅 IP → 推荐 [Cliproxy](https://share.cliproxy.com/share/l1bvl4pxt)
 - ✅ **一个安卓文本编辑器 App**(推荐 [QuickEdit Text Editor](https://play.google.com/store/apps/details?id=com.rhmsoft.edit) 或 Markor)
 - ✅ 一个文件管理器(系统自带的就行)
@@ -85,7 +85,7 @@ Android 上能搭建链式代理(`dialer-proxy`)的客户端有几个,**只有�
 
 ### 第一步:购买并初始化 VPS
 
-VPS 购买和初始化流程**与 macOS 完全一致**,推荐使用 [Racknerd 特价套餐](https://my.racknerd.com/aff.php?aff=19430)(年付 $10-15)。
+VPS 购买和初始化流程**与 macOS 完全一致**。用 RackNerd 或搬瓦工都可以，从所选服务商后台取得 VPS 公网 IP。
 
 详细参考主 README 的 [第一步:购买 VPS](../README.md#第一步购买-vps) 章节,**这一步需要用电脑 SSH 到 VPS 操作**。
 
@@ -137,8 +137,8 @@ https://github.com/MetaCubeX/ClashMetaForAndroid/releases
 
 1. 打开 CMFA → 主界面点 **「配置」** 标签
 2. 右下角 **「+」** → 选 **「从 URL 导入」**
-3. 粘贴 WgetCloud 订阅链接
-4. **名称**:填 `WgetCloud-FixedIP`(或其他你喜欢的名字)
+3. 粘贴 WgetCloud 或 TAG 后台复制的 Clash 订阅地址（不是注册邀请链接）
+4. **名称**:填 `Airport-FixedIP`(或其他你喜欢的名字)
 5. 等待下载完成,会显示流量信息
 
 ---
@@ -152,7 +152,7 @@ CMFA 与 Clash Verge(macOS)的差异:**CMFA 不支持 JavaScript Script 覆写**
 #### 5.1 用文件管理器找到配置文件
 
 1. CMFA 主界面 → **「配置」** 标签
-2. 点你的 `WgetCloud-FixedIP` 配置
+2. 点你的 `Airport-FixedIP` 配置
 3. 找到 **「浏览文件」** 选项
 4. 你会看到一个 `配置文件.yaml`(几百 KB)
 5. **右上角三个点 ⋮** → 选 **「打开方式」** → 选 **QuickEdit** 或 Markor 等文本编辑器
@@ -261,7 +261,7 @@ CMFA 与 Clash Verge(macOS)的差异:**CMFA 不支持 JavaScript Script 覆写**
 
 #### 6.1 启用配置
 
-1. CMFA 主界面 → **「配置」** 标签 → 点 `WgetCloud-FixedIP` 让它打勾 ✓
+1. CMFA 主界面 → **「配置」** 标签 → 点 `Airport-FixedIP` 让它打勾 ✓
 2. 回主界面 → 顶部 **「启动」** 按钮
 3. 弹窗提示 **「VPN 连接请求」** → 允许
 4. 状态栏出现 **VPN 钥匙图标** = 成功
@@ -414,15 +414,17 @@ CMFA 是手机 App,**在平板上 UI 不太适配**(按钮可能被拉伸)。
 
 ## 推荐服务商
 
-以下是我经过对比后选择自用的服务,通过我的链接注册可以获得优惠/返利,感谢支持 🙏:
+部分链接为邀请或推广链接，作者可能获得返佣。
 
 | 服务 | 推荐 | 链接 | 备注 |
 |------|------|------|------|
 | 🛰️ 机场(翻墙) | WgetCloud 全球加速 | [注册](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) | Trojan 协议,IEPL 专线 |
+| 🛰️ 机场(翻墙) | TAG Internet | [注册](https://tagss.pro/#/auth/keFKrLkg) | 地区选择多，可作第一跳或备用 |
 | 🖥️ VPS(跳板) | Racknerd | [注册](https://my.racknerd.com/aff.php?aff=19430) | 年付 $10-15 特价 |
+| 🖥️ VPS(跳板) | 搬瓦工 | [套餐](https://bandwagonhost.com/aff.php?aff=85555) | 可选美国机房，KiwiVM 管理 |
 | 🏠 美国住宅 IP | Cliproxy 静态长效 ISP | [注册](https://share.cliproxy.com/share/l1bvl4pxt) | $3.8 起/月 ⭐ |
 
-> 通过推广链接注册不会给你带来任何额外费用,反而会让你享受到新用户优惠或返利。
+> 价格和优惠以服务商结算页为准。
 
 ### Android 端额外成本
 
