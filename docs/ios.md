@@ -8,7 +8,7 @@
 
 ## 💡 我自用的方案(iOS 也一样)
 
-三层链路分别需要机场、VPS 和住宅代理。下面按用途列出选项，机场只需选一家。部分链接为邀请或推广链接，作者可能获得返佣。
+三层链路分别需要机场、VPS 和住宅代理。下面按用途列出选项，机场只需选一家。部分链接为邀请或推广链接，作者可能获得返佣。更多选择和支付方式见 [静态住宅 IP](https://anchor-ip.cc/providers/?category=residential)、[跳板 VPS](https://anchor-ip.cc/providers/?category=vps) 和 [机场订阅](https://anchor-ip.cc/providers/?category=airport)。
 
 ### 1️⃣ 机场订阅(翻墙)
 

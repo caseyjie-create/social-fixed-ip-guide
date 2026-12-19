@@ -214,7 +214,7 @@
 
 ### 推荐服务商
 
-本节含邀请和推广链接。通过这些链接注册或购买，作者可能获得返佣。
+本节含邀请和推广链接。通过这些链接注册或购买，作者可能获得返佣。已有可用的服务可以直接使用。[在 AnchorIP 查看最新推荐和支付方式](https://anchor-ip.cc/providers/)
 
 **机场(翻墙用)**:
 
@@ -225,10 +225,14 @@
 
 - [Racknerd](https://my.racknerd.com/aff.php?aff=19430) - 年付 $10-15 特价套餐,做跳板足够 ⭐ 个人自用推荐
 - [搬瓦工](https://bandwagonhost.com/aff.php?aff=85555) 适合想自己管理美国 VPS 跳板的读者。可选洛杉矶等美国机房，通过 KiwiVM 面板管理服务器。选套餐时先核对机房、月流量和续费价，开通后把 VPS 的公网 IP 加入住宅代理白名单。
+- [Evoxt](https://console.evoxt.com/aff.php?aff=6003) 和 [丽萨主机 LisaHost](https://lisahost.com/aff.php?aff=18543) 也可以作为跳板备选。先核对机房、流量和续费价格，再决定是否需要中转。
 
 **住宅代理(最终出口)**:
 
 - [Cliproxy](https://share.cliproxy.com/share/l1bvl4pxt) - 静态长效 ISP,$3.8 起/月 ⭐ 个人自用推荐
+- [MarsProxies](https://marsproxies.com/r/159984) · [IPRoyal](https://iproyal.cn/?r=1910215) · [IPFoxy](https://www.ipfoxy.com/invite/rqnbM8) · [Webshare](https://www.webshare.io/?referral_code=7dfne5i2b0gk)
+
+需要固定出口时，请先确认选择的是静态住宅或 ISP 套餐，核对 IP 保留周期、目标地区和代理协议。可参考[静态住宅 IP 选择指南](https://anchor-ip.cc/residential-ip/)。
 
 **客户端**:
 
