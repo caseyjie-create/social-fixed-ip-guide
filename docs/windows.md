@@ -235,6 +235,8 @@ $client.DownloadString("https://api.ipify.org")
  
 先在 Clash Verge 的「订阅」页导入 WgetCloud 或 TAG 后台提供的 Clash 订阅地址，确认能看到节点；不要粘贴注册邀请链接。
 
+**想直接用图形界面配置？** 我把下面的手动方案做成了 [AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip)。[下载 Windows x64 版](https://anchor-ip.cc/#get) 后，导入订阅、填写自备住宅代理和可选的 VPS，再按应用选择出口。继续用原版 Clash Verge 的读者可以直接按下文操作。
+
 打开 Clash Verge,点击左侧「**设置**」:
  
 - ✅ **TUN 模式**:开启(打开开关时会再次 UAC 确认)

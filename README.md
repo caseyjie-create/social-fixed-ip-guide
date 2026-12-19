@@ -8,13 +8,23 @@
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)
 ![Clash](https://img.shields.io/badge/Clash%20Verge%20Rev-supported-green.svg)
 
+## Windows 快速开始 · AnchorIP 锚点专线
+
+我把这篇教程里需要手写的链式代理和分流规则，做成了开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchor-ip)**。如果你已经在用 Clash Verge，可以导入本机订阅，跟着向导填入自己的固定 IP，按需加上 VPS 跳板，再给应用分配专线。
+
+例如让 Claude 走美国住宅 IP，浏览器走另一条线路。打开「应用调度」就能查看入口、中转和最后一跳。**客户端免费开源，订阅和住宅代理需要自备。**
+
+**[下载 Windows x64 版](https://anchor-ip.cc/#get)** · [看多 IP 演示](https://anchor-ip.cc/#home) · [源码与原版功能对比](https://github.com/caseyjie-create/anchor-ip#readme)
+
+想自己写配置，或使用其他系统，继续看下面的分平台教程。
+
 **机场怎么选？** [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，已有可用订阅可以直接跳过购买。TAG 覆盖 133 个地区、236 条线路（以后台为准）；机场只负责第一跳，账号的固定出口由最后一跳的美国住宅代理提供。部分链接为邀请或推广链接，作者可能获得返佣。
 
 ---
 ## 💻 选择你的系统
 
 - 🍎 **macOS 用户** → 继续阅读本文档
-- 🪟 **Windows 用户** → [Windows 专版指南](./docs/windows.md)
+- 🪟 **Windows 用户** → [用 AnchorIP 向导配置](https://anchor-ip.cc/#guide) 或 [手动配置 Clash Verge](./docs/windows.md)
 - 📱 **iOS 用户**(iPhone / iPad)→ [iOS 专版指南](./docs/ios.md)
 - 🤖 **Android 用户** → [Android 专版指南](./docs/android.md)
 - 🌐 **路由器用户**(全屋设备走固定 IP)→ [OpenWrt 旁路由指南](./docs/openwrt.md)
