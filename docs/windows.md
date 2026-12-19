@@ -3,6 +3,8 @@
 > 本指南详细介绍如何在 **Windows 10/11** 上部署「美国住宅 IP 三层链式代理」方案。
 >
 > 基于 [社媒固定 IP 部署指南](../README.md) 的 Windows 适配版本,所有架构和原理与主文档一致,只是客户端操作有差异。
+
+已有 Clash Verge 订阅？可以直接看[固定出口测试](https://anchor-ip.cc/clash-verge-fixed-ip/)、[按软件分流](https://anchor-ip.cc/clash-verge-per-app-proxy/)或[只让 Claude Code 走美国 IP](https://anchor-ip.cc/clash-verge-claude-code-us-ip/)。不想手写配置，可以[下载 AnchorIP](https://anchor-ip.cc/download/) 后[按图形向导导入订阅](https://anchor-ip.cc/guide/)。
  
 ---
  
@@ -235,7 +237,7 @@ $client.DownloadString("https://api.ipify.org")
  
 先在 Clash Verge 的「订阅」页导入 WgetCloud 或 TAG 后台提供的 Clash 订阅地址，确认能看到节点；不要粘贴注册邀请链接。
 
-**想直接用图形界面配置？** 我把下面的手动方案做成了 [AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip)。[下载 Windows x64 版](https://anchor-ip.cc/#get) 后，导入订阅、填写自备住宅代理和可选的 VPS，再按应用选择出口。继续用原版 Clash Verge 的读者可以直接按下文操作。
+**想直接用图形界面配置？** [AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip-clash-verge) 的向导需要自备跳板 VPS 和住宅代理。能直连跳板时可以省去订阅入口。使用原版 Clash Verge 时，可对照[链式代理配置示例](https://anchor-ip.cc/clash-verge-residential-proxy/)继续下文。
 
 打开 Clash Verge,点击左侧「**设置**」:
  

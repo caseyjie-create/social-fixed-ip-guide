@@ -1,22 +1,34 @@
 # 🌐 美国住宅 IP 稳定访问方案
 
-> **AI 时代,你的账号值得一个稳定的身份。**
->
-> 通过 **Clash Verge + 自建 VPS 跳板 + 美国住宅 IP** 的三层链式代理,实现访问 Twitter、Instagram、TikTok、Claude、ChatGPT、Gemini 等网站时**永久使用同一个固定住宅 IP**,从此告别异常登录警告、验证码轰炸、账号被封。
+> 用 **Clash Verge、VPS 跳板和美国住宅 IP** 搭建固定出口，给 Claude Code、ChatGPT 或海外社媒应用单独分流。入口节点可以更换，末端地址能保留多久取决于服务商。固定 IP 不能保证账号状态或免除验证。
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)
 ![Clash](https://img.shields.io/badge/Clash%20Verge%20Rev-supported-green.svg)
 
-## Windows 快速开始 · AnchorIP 锚点专线
+## Windows 上配固定 IP，选手动配置还是图形界面？
 
-我把这篇教程里需要手写的链式代理和分流规则，做成了开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchor-ip)**。如果你已经在用 Clash Verge，可以导入本机订阅，跟着向导填入自己的固定 IP，按需加上 VPS 跳板，再给应用分配专线。
+我把本文的链式代理和分流步骤做进了开源客户端 **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip-clash-verge)**。如果只想改一条规则，可以继续用原版。需要同时管理多条专线时，可以直接在界面里查看每个应用走了哪个出口。
 
-例如让 Claude 走美国住宅 IP，浏览器走另一条线路。打开「应用调度」就能查看入口、中转和最后一跳。**客户端免费开源，订阅和住宅代理需要自备。**
+| 你要做的事 | Clash Verge 手动配置 | AnchorIP 图形界面 |
+| --- | --- | --- |
+| 保留原订阅 | [添加固定出口并测试](https://anchor-ip.cc/clash-verge-fixed-ip/) | [只读导入本机订阅](https://anchor-ip.cc/guide/) |
+| 接入住宅代理 | [手写 dialer-proxy](https://anchor-ip.cc/clash-verge-residential-proxy/) | 在向导中填写跳板 VPS 和住宅代理，按需加订阅入口 |
+| Chrome 和 Edge 各走一个出口 | 添加两条进程规则 | [在应用调度里选择专线](https://anchor-ip.cc/clash-verge-per-app-proxy/#assign) |
+| 只给 Claude Code 指定美国 IP | [给终端设置独立监听](https://anchor-ip.cc/clash-verge-claude-code-us-ip/) | 使用美国专线的独立端口 |
 
-**[下载 Windows x64 版](https://anchor-ip.cc/#get)** · [看多 IP 演示](https://anchor-ip.cc/#home) · [源码与原版功能对比](https://github.com/caseyjie-create/anchor-ip#readme)
+**[下载 AnchorIP Windows x64 版](https://anchor-ip.cc/download/)** · [和原版对比](https://anchor-ip.cc/compare/) · [继续手动搭建](./docs/windows.md)
 
-想自己写配置，或使用其他系统，继续看下面的分平台教程。
+客户端免费开源。向导需要自备跳板 VPS 和住宅代理，三跳线路还要准备订阅。原有服务可直接使用，其他系统的教程见下方。
+
+<details>
+<summary>为什么连接里显示日本，出口却可能在美国？点开看完整链路</summary>
+
+![AnchorIP V1.0.1 应用调度，Chrome 连接按出站分组，当前专线显示订阅节点、VPS 和住宅代理](https://anchor-ip.cc/app-routes-v101.png)
+
+图中使用模拟数据。选中的请求先到东京节点，再经过跳板 VPS 连接住宅代理。要确认最终公网 IP，请核对请求命中的出站，并通过同一专线的独立端口检测。其他连接可能走不同的线路。
+
+</details>
 
 **机场怎么选？** [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，已有可用订阅可以直接跳过购买。TAG 覆盖 133 个地区、236 条线路（以后台为准）；机场只负责第一跳，账号的固定出口由最后一跳的美国住宅代理提供。部分链接为邀请或推广链接，作者可能获得返佣。
 
@@ -24,7 +36,7 @@
 ## 💻 选择你的系统
 
 - 🍎 **macOS 用户** → 继续阅读本文档
-- 🪟 **Windows 用户** → [用 AnchorIP 向导配置](https://anchor-ip.cc/#guide) 或 [手动配置 Clash Verge](./docs/windows.md)
+- 🪟 **Windows 用户** → [用 AnchorIP 向导配置](https://anchor-ip.cc/guide/) 或 [手动配置 Clash Verge](./docs/windows.md)
 - 📱 **iOS 用户**(iPhone / iPad)→ [iOS 专版指南](./docs/ios.md)
 - 🤖 **Android 用户** → [Android 专版指南](./docs/android.md)
 - 🌐 **路由器用户**(全屋设备走固定 IP)→ [OpenWrt 旁路由指南](./docs/openwrt.md)
