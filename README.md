@@ -6,38 +6,40 @@
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)
 ![Clash](https://img.shields.io/badge/Clash%20Verge%20Rev-supported-green.svg)
 
-## 🚀 官方配套图形客户端：AnchorIP V2.1 锚点专线（Windows & macOS · 免 VPS 1 分钟上手）
+## 🚀 官方配套图形客户端：AnchorIP V2.3.1 锚点专线（精确固定 IP 锁定 · 免 VPS 1 分钟上手）
 
 [![AnchorIP Stars](https://img.shields.io/github/stars/caseyjie-create/anchor-ip-clash-verge?style=social)](https://github.com/caseyjie-create/anchor-ip-clash-verge)
 [![AnchorIP Release](https://img.shields.io/github/v/release/caseyjie-create/anchor-ip-clash-verge?label=AnchorIP%20Latest&color=2563eb)](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)
 [![AnchorIP Downloads](https://img.shields.io/github/downloads/caseyjie-create/anchor-ip-clash-verge/total?label=Downloads&color=16a34a)](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases)
 
-我把本文的固定住宅 IP 架构、VPS `gost` 一键部署、防串 IP 分流、五项双 ISP 体检与指纹浏览器端口池全部做进了开源客户端 **[AnchorIP V2.1 锚点专线（GitHub 仓库）](https://github.com/caseyjie-create/anchor-ip-clash-verge)**（支持 **Windows x64** 与 **macOS Apple Silicon M1–M4 / Intel**，基于 Clash Verge Rev v2.6.0 / Mihomo，GPL-3.0 开源免费）。
+我把本文的固定住宅 IP 架构、VPS `gost` 一键部署、**精确 IP 锁定自动暂停**、五项双 ISP 体检、指纹浏览器端口池验重、规则模拟与 7×24 健康监控全部做进了开源客户端 **[AnchorIP 锚点专线（GitHub 仓库）](https://github.com/caseyjie-create/anchor-ip-clash-verge)**（支持 **Windows x64 V2.3.1** 与 **macOS Apple Silicon M1–M4 / Intel V2.1.0**，基于 Clash Verge Rev v2.6.0 / Mihomo，GPL-3.0 开源免费）。
 
 > [!TIP]
-> **Windows 与 macOS 用户均已推出正式图形客户端 AnchorIP V2.1**：
-> - **新增「免 VPS 极简两跳」**：账密静态住宅代理粘贴即用，**不再强制租用和维护跳板 VPS**（需要白名单时也可一键切三跳并自动 SSH 装 `gost`）；
+> **Windows（V2.3.1）与 macOS（V2.1.0）均已推出正式图形客户端**：
+> - **默认「免 VPS 极简两跳」**：账密静态住宅代理粘贴即用，**不再强制租用和维护跳板 VPS**（需要白名单时也可一键切三跳并自动 SSH 装 `gost`）；
+> - **V2.3.1 精确 IP 锁定与异常自动暂停**：出口漂移自动切 `REJECT` 并断开存量连接，休眠唤醒与切网自动复检；新增规则模拟器「查询怎么走」、子进程树巡检、智能录制域名、7×24 可用率监控及零依赖 CLI / MCP / 浏览器助手；
 > - **Windows / macOS 双平台与原版 Clash Verge 零冲突共存**：默认独立端口 `17897` 与独立侧车内核，已装原版 Clash Verge Rev 也能放心并行运行；
-> - **内置五项住宅纯净度体检 + 指纹浏览器独立端口池 + Claude Code 防封 Hook**（同时提供 Windows PowerShell 与 macOS Bash/Zsh 脚本）。  
-> - **macOS 首次安装提示**：下载 `.dmg`（M1–M4 选 `aarch64.dmg`，Intel 选 `x64.dmg`）拖入「应用程序」后，终端执行 `xattr -cr /Applications/AnchorIP.app` 即可直接打开（[macOS 安装与放行指南](https://anchor-ip.cc/macos-fixed-ip/)）。
+> - **macOS 首次安装提示**：下载 V2.1.0 `.dmg`（M1–M4 选 `aarch64.dmg`，Intel 选 `x64.dmg`）拖入「应用程序」后，终端执行 `xattr -cr /Applications/AnchorIP.app` 即可直接打开（[macOS 安装与放行指南](https://anchor-ip.cc/macos-fixed-ip/)）。
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./docs/anchorip-cockpit-dark-v200.png">
-    <source media="(prefers-color-scheme: light)" srcset="./docs/anchorip-cockpit-v200.png">
-    <img src="./docs/anchorip-cockpit-v200.png" alt="AnchorIP V2.0.0 总览驾驶舱：全球固定 IP 航线地图、A+ 98 分双 ISP 体检、四重防泄漏与零冲突共存">
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/anchorip-cockpit-dark-v231.png">
+    <source media="(prefers-color-scheme: light)" srcset="./docs/anchorip-cockpit-v231.png">
+    <img src="./docs/anchorip-cockpit-v231.png" alt="AnchorIP V2.3.1 总览驾驶舱：精确 IP 锁定摘要条、全球固定 IP 航线地图、A+ 98 分双 ISP 体检、五重防泄漏与零冲突共存">
   </picture>
 </p>
 
-| 常见麻烦步骤 | 本文手动配置（原版 Clash Verge） | AnchorIP V2.0 开源客户端（图形化一键完成） |
+| 常见麻烦步骤 | 本文手动配置（原版 Clash Verge） | AnchorIP V2.3.1 开源客户端（图形化一键完成） |
 | --- | --- | --- |
+| 防止供应商悄悄换出口 IP | 只能手动查 IP，漂移后无法自动阻断 | **精确 IP 锁定 / 地区锁定**：双源实测偏离基准自动切 `REJECT` 暂停保护，唤醒切网自动复检 |
 | 不想额外买 VPS / 敲 SSH 装 `gost` | 必须租 VPS、手动登录、敲命令配 systemd | **默认「免 VPS 极简两跳」**粘贴住宅代理 1 分钟可用；三跳模式内置一键 SSH 自动部署 `gost` |
-| 验证是不是真双 ISP 住宅 IP | 逐个打开第三方查 IP 网站比对 | **内置五项住宅纯净度体检**（双 ISP / 黑名单 / 双源交叉 / 时区）+ A+–F 评分与脱敏图导出 |
-| AdsPower / 比特浏览器 / 小火箭多账号同出口 | 手写多条 `listeners` 与进程规则 | **内置 ProxyCat 级独立端口池（`:18101+`）**，一键导出指纹浏览器清单与手机局域网扫码 |
-| Claude Code / ChatGPT 防止串 IP 封号 | 自行写拦截规则并手动 `curl` 核对 | **一键隔离终端 + Pre-flight 防封 Hook + 四重防泄漏**（Fail-Closed / 阻断 QUIC / Anthropic IPv6 防 502） |
+| 验证真双 ISP 住宅与浏览器真实出口 | 逐个打开第三方查 IP 网站比对 | **内置五项住宅纯净度体检**（双 ISP / 黑名单 / 双源交叉 / 时区）+ 免费 [anchor-ip.cc/check/](https://anchor-ip.cc/check/) 浏览器出口核验 |
+| AdsPower / 比特浏览器 / 小火箭多账号同出口 | 手写多条 `listeners` 与进程规则，难查重复 IP | **ProxyCat 级独立端口池（`:18101+`）**，**一键批量体检并标红重复出口**，「仅独立已验」导出、验收单 PNG 与手机扫码 |
+| 排查规则命中、子进程走偏与线路可用率 | 手翻日志猜规则，缺少长期在线率统计 | **规则模拟器「查询怎么走」+ 保存前影响预检 + 子进程树巡检 + 智能录制域名 + 7×24 健康与到期账本** |
+| Claude Code / ChatGPT / 多项目开发防封 | 自行写拦截规则并手动 `curl` 核对 | **一键隔离终端 + Pre-flight 防封 Hook + 配套 `anchor CLI` / `MCP` / 浏览器助手** + 五重防泄漏护盾 |
 | 担心与现有 Clash Verge 冲突 | 共用 `7897` 端口容易抢占或覆盖配置 | **独立端口 `:17897` 与独立侧车内核**，一键只读导入原版订阅，零冲突并行 |
 
-👉 **[前往 AnchorIP V2.1 GitHub 仓库（⭐ Star 支持）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · **[下载 V2.1.0（Windows / macOS）](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** · **[官网高速直连下载](https://anchor-ip.cc/download/)** · **[macOS 安装指南](https://anchor-ip.cc/macos-fixed-ip/)** · [继续看手动教程](#方案架构)
+👉 **[前往 AnchorIP GitHub 仓库（⭐ Star 支持）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · **[下载 Windows V2.3.1 安装包](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** · **[官网高速直连（含 macOS V2.1.0）](https://anchor-ip.cc/download/)** · **[免费浏览器 IP / WebRTC 检测](https://anchor-ip.cc/check/)** · [继续看手动教程](#方案架构)
 
 客户端免费开源，不绑定任何服务商（免 VPS 模式只需机场订阅 + 账密静态住宅代理；三跳白名单模式另需跳板 VPS）。
 
@@ -46,8 +48,8 @@
 ---
 ## 💻 选择你的系统
 
-- 🍎 **macOS 用户（M1–M4 / Intel）** → **[直接用开源客户端 AnchorIP V2.1（推荐）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · [下载 .dmg](https://anchor-ip.cc/download/) · [macOS 放行指南](https://anchor-ip.cc/macos-fixed-ip/) · 或继续阅读下方手动教程
-- 🪟 **Windows 用户** → **[直接用开源客户端 AnchorIP V2.1（推荐）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · [下载 .exe](https://anchor-ip.cc/download/) · [手动配置 Clash Verge](./docs/windows.md)
+- 🍎 **macOS 用户（M1–M4 / Intel）** → **[直接用开源客户端 AnchorIP V2.1.0（推荐）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · [下载 .dmg](https://anchor-ip.cc/download/) · [macOS 放行指南](https://anchor-ip.cc/macos-fixed-ip/) · 或继续阅读下方手动教程
+- 🪟 **Windows 用户** → **[直接用开源客户端 AnchorIP V2.3.1（推荐）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · [下载 .exe](https://anchor-ip.cc/download/) · [手动配置 Clash Verge](./docs/windows.md)
 - 📱 **iOS 用户**(iPhone / iPad)→ [iOS 专版指南](./docs/ios.md)
 - 🤖 **Android 用户** → [Android 专版指南](./docs/android.md)
 - 🌐 **路由器用户**(全屋设备走固定 IP)→ [OpenWrt 旁路由指南](./docs/openwrt.md)

@@ -5,8 +5,8 @@
 > 基于 [社媒固定 IP 部署指南](../README.md) 的 Windows 适配版本,所有架构和原理与主文档一致,只是客户端操作有差异。
 
 > [!TIP]
-> **Windows 用户推荐方案（免手敲 SSH 与 JS 覆写）**：作者已将本文整套三层链式代理与分流流程做成开源客户端 **[AnchorIP 锚点专线（GitHub 仓库）](https://github.com/caseyjie-create/anchor-ip-clash-verge)**。支持只读导入现有 Clash Verge 订阅、一键 SSH 部署 VPS `gost`、按软件/端口分配多个固定住宅 IP 和严格防串 IP 检查。  
-> 👉 **[前往 GitHub 仓库（⭐ Star）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · **[下载 Windows x64 安装包（GitHub Releases）](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** · [图文上手指南](https://anchor-ip.cc/guide/)  
+> **Windows 用户推荐方案（免 VPS 1 分钟上手 · 免手敲 SSH 与 JS 覆写）**：作者已将本文整套固定住宅 IP 与防串分流方案做成开源客户端 **[AnchorIP V2.3.1 锚点专线（GitHub 仓库）](https://github.com/caseyjie-create/anchor-ip-clash-verge)**。默认支持「免 VPS 极简两跳」与三跳一键 SSH 部署 `gost`，内置**精确 IP 锁定自动暂停**、**端口池批量验重与验收单 PNG**、**规则模拟器「查询怎么走」**、**子进程巡检**、**7×24 健康监控**以及 CLI / MCP / 浏览器助手，并与原版 Clash Verge Rev 独立端口 `:17897` 零冲突共存。  
+> 👉 **[前往 GitHub 仓库（⭐ Star）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · **[下载 Windows x64 V2.3.1 安装包](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** · [官网直连下载](https://anchor-ip.cc/download/) · [免费浏览器 IP 检测](https://anchor-ip.cc/check/) · [图文上手指南](https://anchor-ip.cc/guide/)  
 > 如果你更希望在原版 Clash Verge Rev 里手动编写脚本，请继续阅读下方完整步骤。
  
 ---
