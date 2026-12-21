@@ -6,27 +6,34 @@
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)
 ![Clash](https://img.shields.io/badge/Clash%20Verge%20Rev-supported-green.svg)
 
-## Windows 上配固定 IP，选手动配置还是图形界面？
+## 🚀 官方配套图形客户端：AnchorIP 锚点专线（告别手写脚本）
 
-我把本文的链式代理和分流步骤做进了开源客户端 **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip-clash-verge)**。如果只想改一条规则，可以继续用原版。需要同时管理多条专线时，可以直接在界面里查看每个应用走了哪个出口。
+[![AnchorIP Stars](https://img.shields.io/github/stars/caseyjie-create/anchor-ip-clash-verge?style=social)](https://github.com/caseyjie-create/anchor-ip-clash-verge)
+[![AnchorIP Release](https://img.shields.io/github/v/release/caseyjie-create/anchor-ip-clash-verge?label=AnchorIP%20Latest&color=2563eb)](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)
 
-| 你要做的事 | Clash Verge 手动配置 | AnchorIP 图形界面 |
+我把本文的三层链式代理、VPS `gost` 安装、防串 IP 分流和出口核验全部做进了开源客户端 **[AnchorIP 锚点专线（GitHub 仓库）](https://github.com/caseyjie-create/anchor-ip-clash-verge)**（基于 Clash Verge Rev v2.6.0 / Mihomo，GPL-3.0 开源免费）。
+
+> [!TIP]
+> **Windows 用户推荐直接使用 AnchorIP**：免手敲 SSH 装 `gost`、免手写 JS 覆写、支持按软件/独立端口分配多条住宅专线、自带严格防串 IP 与双源出口核验。  
+> **macOS 用户**：macOS 客户端正在规划中，欢迎先去 **[AnchorIP GitHub 仓库](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 点右上角 **⭐ Star / Watch** 订阅发布通知，目前可直接按本文下方的 macOS 手动教程配置。
+
+| 常见麻烦步骤 | 本文手动配置（原版 Clash Verge） | AnchorIP 开源客户端（图形化一键完成） |
 | --- | --- | --- |
-| 保留原订阅 | [添加固定出口并测试](https://anchor-ip.cc/clash-verge-fixed-ip/) | [只读导入本机订阅](https://anchor-ip.cc/guide/) |
-| 接入住宅代理 | [手写 dialer-proxy](https://anchor-ip.cc/clash-verge-residential-proxy/) | 在向导中填写跳板 VPS 和住宅代理，按需加订阅入口 |
-| Chrome 和 Edge 各走一个出口 | 添加两条进程规则 | [在应用调度里选择专线](https://anchor-ip.cc/clash-verge-per-app-proxy/#assign) |
-| 只给 Claude Code 指定美国 IP | [给终端设置独立监听](https://anchor-ip.cc/clash-verge-claude-code-us-ip/) | 使用美国专线的独立端口 |
+| 在 VPS 安装 `gost v3` | 手动 SSH 登录、敲命令、配 systemd | 向导内一键 SSH 自动部署，密码用完即毁不落盘 |
+| 保留原订阅接入住宅代理 | 手写 `dialer-proxy` 与 JS 覆写，订阅刷新易冲突 | 只读导入本机订阅，自动注入两跳/三跳链路 |
+| Chrome / Edge / Claude Code 各走独立 IP | 手写多条进程规则与策略组 | 可视化按应用绑定专线，每条专线支持独立端口 |
+| 防止节点失效或串 IP 泄露 | 自行写拦截规则并手动 `curl` 核对 | 严格防泄漏模式 + 双源实测出口 + 定时基准巡检 |
 
-**[下载 AnchorIP Windows x64 版](https://anchor-ip.cc/download/)** · [和原版对比](https://anchor-ip.cc/compare/) · [继续手动搭建](./docs/windows.md)
+👉 **[前往 AnchorIP GitHub 仓库（⭐ Star 支持）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · **[直接下载 Windows x64 安装包（GitHub Releases）](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** · [在线界面演示](https://anchor-ip.cc/#home) · [继续看 Windows 手动教程](./docs/windows.md)
 
-客户端免费开源。向导需要自备跳板 VPS 和住宅代理，三跳线路还要准备订阅。原有服务可直接使用，其他系统的教程见下方。
+客户端免费开源，不绑定任何服务商（仍需自备跳板 VPS 和住宅代理，三跳模式需自备机场订阅）。
 
 <details>
-<summary>为什么连接里显示日本，出口却可能在美国？点开看完整链路</summary>
+<summary>为什么连接里显示日本，出口却在美国？点开看 AnchorIP 实机链路图</summary>
 
-![AnchorIP V1.0.1 应用调度，Chrome 连接按出站分组，当前专线显示订阅节点、VPS 和住宅代理](https://anchor-ip.cc/app-routes-v101.png)
+![AnchorIP 应用调度，Chrome 连接按出站分组，当前专线显示订阅节点、VPS 和住宅代理](https://anchor-ip.cc/app-routes-v101.png)
 
-图中使用模拟数据。选中的请求先到东京节点，再经过跳板 VPS 连接住宅代理。要确认最终公网 IP，请核对请求命中的出站，并通过同一专线的独立端口检测。其他连接可能走不同的线路。
+图中使用示例数据。选中的请求先经东京中转节点，再经跳板 VPS 连接美国住宅代理；在客户端内即可直接双源实测最终公网 IP。
 
 </details>
 
@@ -36,7 +43,7 @@
 ## 💻 选择你的系统
 
 - 🍎 **macOS 用户** → 继续阅读本文档
-- 🪟 **Windows 用户** → [用 AnchorIP 向导配置](https://anchor-ip.cc/guide/) 或 [手动配置 Clash Verge](./docs/windows.md)
+- 🪟 **Windows 用户** → **[直接用开源客户端 AnchorIP（推荐）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · [下载安装包](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest) · [手动配置 Clash Verge](./docs/windows.md)
 - 📱 **iOS 用户**(iPhone / iPad)→ [iOS 专版指南](./docs/ios.md)
 - 🤖 **Android 用户** → [Android 专版指南](./docs/android.md)
 - 🌐 **路由器用户**(全屋设备走固定 IP)→ [OpenWrt 旁路由指南](./docs/openwrt.md)
@@ -248,7 +255,8 @@
 
 **客户端**:
 
-- [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) - 必须使用这个版本,支持 `dialer-proxy`
+- **[AnchorIP 锚点专线（推荐 · Windows 开源图形版）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** - 基于 Clash Verge Rev，原生内置固定住宅 IP 链路、一键部署 VPS 与防串 IP 检查
+- [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) - 手动配置方案使用此版本（支持 `dialer-proxy`）
 
 ---
 
@@ -286,6 +294,9 @@
 ---
 
 ### 第二步:VPS 安装 SOCKS5 服务
+
+> [!TIP]
+> **不想手动 SSH 敲命令安装 `gost`？** Windows 用户可以直接在配套开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 里填写 VPS 信息，一键通过本地代理完成 `gost v3` 安装、systemd 守护与端口配置（[下载最新版](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)）。
 
 本方案使用 **gost v3** 作为 SOCKS5 代理服务,稳定高效。
 
@@ -402,6 +413,9 @@ curl -x "socks5h://YOUR_USER:YOUR_PASSWORD@<YOUR_VPS_IP>:1080" https://api.ipify
 ---
 
 ### 第五步:Clash Verge 配置
+
+> [!TIP]
+> **不想手写 JS 覆写脚本、担心更新订阅后规则失效或串 IP？** 配套开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 已把下方的三层链式代理、AI/社媒预设规则库、按应用分流和严格防泄漏全部做成可视化界面，支持只读导入本机 Clash Verge 订阅（[查看 GitHub 仓库](https://github.com/caseyjie-create/anchor-ip-clash-verge)）。
 
 #### 5.1 必须确认的基础设置
 
@@ -808,6 +822,9 @@ systemctl status gost
 - ❌ **VPS 密码含特殊字符** → curl 命令解析失败,建议用纯字母数字密码
 - ❌ **白名单加的是机场节点 IP** → 机场 IP 每 15 天变化,必须加 VPS IP 才能长期有效
 
+> [!TIP]
+> 以上 5 个坑在 Windows 开源客户端 **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 中均已自动规避，并提供一键固定 IP 保护检查与双源出口实测。
+
 ---
 
 ## 常用验证命令
@@ -846,6 +863,7 @@ done
 
 ### 开源项目致谢
 
+- **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip-clash-verge)** - 本文方案的官方开源桌面客户端（Windows x64，免手写脚本）
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) - 优秀的 Clash 客户端
 - [Mihomo](https://github.com/MetaCubeX/mihomo) - 强大的 Clash 内核
 - [gost](https://github.com/go-gost/gost) - 现代化的代理工具
@@ -856,7 +874,7 @@ done
 
 欢迎提 Issue 和 PR。如有配置经验或踩坑心得,欢迎分享。
 
-如果这份文档对你有帮助,请点个 ⭐ Star 支持一下!
+如果这份文档对你有帮助，欢迎同时给本指南与配套开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 点个 ⭐ Star 支持一下！
 
 ---
 

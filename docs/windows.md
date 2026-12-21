@@ -4,7 +4,10 @@
 >
 > 基于 [社媒固定 IP 部署指南](../README.md) 的 Windows 适配版本,所有架构和原理与主文档一致,只是客户端操作有差异。
 
-已有 Clash Verge 订阅？可以直接看[固定出口测试](https://anchor-ip.cc/clash-verge-fixed-ip/)、[按软件分流](https://anchor-ip.cc/clash-verge-per-app-proxy/)或[只让 Claude Code 走美国 IP](https://anchor-ip.cc/clash-verge-claude-code-us-ip/)。不想手写配置，可以[下载 AnchorIP](https://anchor-ip.cc/download/) 后[按图形向导导入订阅](https://anchor-ip.cc/guide/)。
+> [!TIP]
+> **Windows 用户推荐方案（免手敲 SSH 与 JS 覆写）**：作者已将本文整套三层链式代理与分流流程做成开源客户端 **[AnchorIP 锚点专线（GitHub 仓库）](https://github.com/caseyjie-create/anchor-ip-clash-verge)**。支持只读导入现有 Clash Verge 订阅、一键 SSH 部署 VPS `gost`、按软件/端口分配多个固定住宅 IP 和严格防串 IP 检查。  
+> 👉 **[前往 GitHub 仓库（⭐ Star）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · **[下载 Windows x64 安装包（GitHub Releases）](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** · [图文上手指南](https://anchor-ip.cc/guide/)  
+> 如果你更希望在原版 Clash Verge Rev 里手动编写脚本，请继续阅读下方完整步骤。
  
 ---
  
@@ -58,10 +61,14 @@
 - ✅ 一个机场订阅 → [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，任选其一
 - ✅ 一台美国 VPS → [RackNerd](https://my.racknerd.com/aff.php?aff=19430) 或 [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)
 - ✅ 一个美国住宅 IP → 推荐 [Cliproxy](https://share.cliproxy.com/share/l1bvl4pxt)
-- ✅ **Clash Verge Rev for Windows**
-### 下载安装 Clash Verge Rev
- 
-访问 [Clash Verge Rev Releases](https://github.com/clash-verge-rev/clash-verge-rev/releases),下载对应你 Windows 架构的安装包:
+- ✅ **客户端（二选一）**：
+  - **方案 A（推荐 · 图形化一键配置）**：**[AnchorIP 锚点专线（GitHub Releases）](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** —— 基于 Clash Verge Rev，免手写 JS 覆写，默认端口与原版隔离可共存（[查看仓库说明](https://github.com/caseyjie-create/anchor-ip-clash-verge)）
+  - **方案 B（手动脚本配置）**：**Clash Verge Rev for Windows**
+
+### 下载安装客户端
+
+- **选择 AnchorIP（推荐）**：访问 **[AnchorIP Releases](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** 下载 `AnchorIP_x.x.x_x64-setup.exe`，安装后按界面向导导入订阅并配置跳板 VPS 与住宅代理即可，**可直接跳过下文第 2 步与第 5 步的手动脚本**。
+- **选择原版 Clash Verge Rev 手动搭建**：访问 [Clash Verge Rev Releases](https://github.com/clash-verge-rev/clash-verge-rev/releases)，下载对应你 Windows 架构的安装包：
  
 - **64 位 Windows(主流)**:`Clash.Verge_x.x.x_x64-setup.exe`
 - **ARM 架构(Surface Pro X 等)**:`Clash.Verge_x.x.x_arm64-setup.exe`
@@ -107,6 +114,9 @@ VPS 购买流程**与 macOS 完全一致**。用 RackNerd 或搬瓦工都可以�
 ---
  
 ### 第二步:Windows 上 SSH 到 VPS 安装 SOCKS5
+
+> [!TIP]
+> 使用 **[AnchorIP 客户端](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 时，可直接在「固定 IP 向导 → 一键部署 VPS」填写 IP 与 SSH 密码自动完成 `gost v3` 安装，跳过下方全部 PowerShell 命令。
  
 #### 2.1 用 PowerShell SSH 登录 VPS
  
@@ -263,6 +273,9 @@ $client.DownloadString("https://api.ipify.org")
 3. 取消勾选「**Internet 协议版本 6 (TCP/IPv6)**」
 4. 确定
 #### 5.3 配置 Script 覆写
+
+> [!TIP]
+> 不想手动粘贴和排查 JS 覆写脚本？**[AnchorIP 客户端](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 已原生内置下述三层代理注入、AI/社媒分流规则库和严格防串 IP 检查（[直接下载](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)）。
  
 打开 Clash Verge → **订阅**页面 → 点击「**全局扩展脚本**」卡片。
  
