@@ -6,36 +6,40 @@
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)
 ![Clash](https://img.shields.io/badge/Clash%20Verge%20Rev-supported-green.svg)
 
-## 🚀 官方配套图形客户端：AnchorIP 锚点专线（告别手写脚本）
+## 🚀 官方配套图形客户端：AnchorIP V2.0 锚点专线（免 VPS 1 分钟上手）
 
 [![AnchorIP Stars](https://img.shields.io/github/stars/caseyjie-create/anchor-ip-clash-verge?style=social)](https://github.com/caseyjie-create/anchor-ip-clash-verge)
 [![AnchorIP Release](https://img.shields.io/github/v/release/caseyjie-create/anchor-ip-clash-verge?label=AnchorIP%20Latest&color=2563eb)](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)
+[![AnchorIP Downloads](https://img.shields.io/github/downloads/caseyjie-create/anchor-ip-clash-verge/total?label=Downloads&color=16a34a)](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases)
 
-我把本文的三层链式代理、VPS `gost` 安装、防串 IP 分流和出口核验全部做进了开源客户端 **[AnchorIP 锚点专线（GitHub 仓库）](https://github.com/caseyjie-create/anchor-ip-clash-verge)**（基于 Clash Verge Rev v2.6.0 / Mihomo，GPL-3.0 开源免费）。
+我把本文的固定住宅 IP 架构、VPS `gost` 一键部署、防串 IP 分流、五项双 ISP 体检与指纹浏览器端口池全部做进了开源客户端 **[AnchorIP V2.0 锚点专线（GitHub 仓库）](https://github.com/caseyjie-create/anchor-ip-clash-verge)**（基于 Clash Verge Rev v2.6.0 / Mihomo，GPL-3.0 开源免费）。
 
 > [!TIP]
-> **Windows 用户推荐直接使用 AnchorIP**：免手敲 SSH 装 `gost`、免手写 JS 覆写、支持按软件/独立端口分配多条住宅专线、自带严格防串 IP 与双源出口核验。  
+> **Windows 用户强烈建议直接用 AnchorIP V2.0**：
+> - **新增「免 VPS 极简两跳」**：账密静态住宅代理粘贴即用，**不再强制租用和维护跳板 VPS**（需要白名单时也可一键切三跳并自动 SSH 装 `gost`）；
+> - **与原版 Clash Verge 零冲突共存**：默认独立端口 `17897` 与独立侧车内核，已装原版 Clash Verge Rev 也能放心并行运行；
+> - **内置五项住宅纯净度体检 + 指纹浏览器独立端口池 + Claude Code 防封 Hook**。  
 > **macOS 用户**：macOS 客户端正在规划中，欢迎先去 **[AnchorIP GitHub 仓库](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 点右上角 **⭐ Star / Watch** 订阅发布通知，目前可直接按本文下方的 macOS 手动教程配置。
 
-| 常见麻烦步骤 | 本文手动配置（原版 Clash Verge） | AnchorIP 开源客户端（图形化一键完成） |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/anchorip-cockpit-dark-v200.png">
+    <source media="(prefers-color-scheme: light)" srcset="./docs/anchorip-cockpit-v200.png">
+    <img src="./docs/anchorip-cockpit-v200.png" alt="AnchorIP V2.0.0 总览驾驶舱：全球固定 IP 航线地图、A+ 98 分双 ISP 体检、四重防泄漏与零冲突共存">
+  </picture>
+</p>
+
+| 常见麻烦步骤 | 本文手动配置（原版 Clash Verge） | AnchorIP V2.0 开源客户端（图形化一键完成） |
 | --- | --- | --- |
-| 在 VPS 安装 `gost v3` | 手动 SSH 登录、敲命令、配 systemd | 向导内一键 SSH 自动部署，密码用完即毁不落盘 |
-| 保留原订阅接入住宅代理 | 手写 `dialer-proxy` 与 JS 覆写，订阅刷新易冲突 | 只读导入本机订阅，自动注入两跳/三跳链路 |
-| Chrome / Edge / Claude Code 各走独立 IP | 手写多条进程规则与策略组 | 可视化按应用绑定专线，每条专线支持独立端口 |
-| 防止节点失效或串 IP 泄露 | 自行写拦截规则并手动 `curl` 核对 | 严格防泄漏模式 + 双源实测出口 + 定时基准巡检 |
+| 不想额外买 VPS / 敲 SSH 装 `gost` | 必须租 VPS、手动登录、敲命令配 systemd | **默认「免 VPS 极简两跳」**粘贴住宅代理 1 分钟可用；三跳模式内置一键 SSH 自动部署 `gost` |
+| 验证是不是真双 ISP 住宅 IP | 逐个打开第三方查 IP 网站比对 | **内置五项住宅纯净度体检**（双 ISP / 黑名单 / 双源交叉 / 时区）+ A+–F 评分与脱敏图导出 |
+| AdsPower / 比特浏览器 / 小火箭多账号同出口 | 手写多条 `listeners` 与进程规则 | **内置 ProxyCat 级独立端口池（`:18101+`）**，一键导出指纹浏览器清单与手机局域网扫码 |
+| Claude Code / ChatGPT 防止串 IP 封号 | 自行写拦截规则并手动 `curl` 核对 | **一键隔离终端 + Pre-flight 防封 Hook + 四重防泄漏**（Fail-Closed / 阻断 QUIC / Anthropic IPv6 防 502） |
+| 担心与现有 Clash Verge 冲突 | 共用 `7897` 端口容易抢占或覆盖配置 | **独立端口 `:17897` 与独立侧车内核**，一键只读导入原版订阅，零冲突并行 |
 
-👉 **[前往 AnchorIP GitHub 仓库（⭐ Star 支持）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · **[直接下载 Windows x64 安装包（GitHub Releases）](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** · [在线界面演示](https://anchor-ip.cc/#home) · [继续看 Windows 手动教程](./docs/windows.md)
+👉 **[前往 AnchorIP V2.0 GitHub 仓库（⭐ Star 支持）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · **[下载 V2.0.0 Windows x64 安装包](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** · **[官网直连与免 VPS 教程](https://anchor-ip.cc/no-vps-residential-ip/)** · [继续看 Windows 手动教程](./docs/windows.md)
 
-客户端免费开源，不绑定任何服务商（仍需自备跳板 VPS 和住宅代理，三跳模式需自备机场订阅）。
-
-<details>
-<summary>为什么连接里显示日本，出口却在美国？点开看 AnchorIP 实机链路图</summary>
-
-![AnchorIP 应用调度，Chrome 连接按出站分组，当前专线显示订阅节点、VPS 和住宅代理](https://anchor-ip.cc/app-routes-v101.png)
-
-图中使用示例数据。选中的请求先经东京中转节点，再经跳板 VPS 连接美国住宅代理；在客户端内即可直接双源实测最终公网 IP。
-
-</details>
+客户端免费开源，不绑定任何服务商（免 VPS 模式只需机场订阅 + 账密静态住宅代理；三跳白名单模式另需跳板 VPS）。
 
 **机场怎么选？** [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，已有可用订阅可以直接跳过购买。TAG 覆盖 133 个地区、236 条线路（以后台为准）；机场只负责第一跳，账号的固定出口由最后一跳的美国住宅代理提供。部分链接为邀请或推广链接，作者可能获得返佣。
 
