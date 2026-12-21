@@ -6,20 +6,20 @@
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)
 ![Clash](https://img.shields.io/badge/Clash%20Verge%20Rev-supported-green.svg)
 
-## 🚀 官方配套图形客户端：AnchorIP V2.0 锚点专线（免 VPS 1 分钟上手）
+## 🚀 官方配套图形客户端：AnchorIP V2.1 锚点专线（Windows & macOS · 免 VPS 1 分钟上手）
 
 [![AnchorIP Stars](https://img.shields.io/github/stars/caseyjie-create/anchor-ip-clash-verge?style=social)](https://github.com/caseyjie-create/anchor-ip-clash-verge)
 [![AnchorIP Release](https://img.shields.io/github/v/release/caseyjie-create/anchor-ip-clash-verge?label=AnchorIP%20Latest&color=2563eb)](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)
 [![AnchorIP Downloads](https://img.shields.io/github/downloads/caseyjie-create/anchor-ip-clash-verge/total?label=Downloads&color=16a34a)](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases)
 
-我把本文的固定住宅 IP 架构、VPS `gost` 一键部署、防串 IP 分流、五项双 ISP 体检与指纹浏览器端口池全部做进了开源客户端 **[AnchorIP V2.0 锚点专线（GitHub 仓库）](https://github.com/caseyjie-create/anchor-ip-clash-verge)**（基于 Clash Verge Rev v2.6.0 / Mihomo，GPL-3.0 开源免费）。
+我把本文的固定住宅 IP 架构、VPS `gost` 一键部署、防串 IP 分流、五项双 ISP 体检与指纹浏览器端口池全部做进了开源客户端 **[AnchorIP V2.1 锚点专线（GitHub 仓库）](https://github.com/caseyjie-create/anchor-ip-clash-verge)**（支持 **Windows x64** 与 **macOS Apple Silicon M1–M4 / Intel**，基于 Clash Verge Rev v2.6.0 / Mihomo，GPL-3.0 开源免费）。
 
 > [!TIP]
-> **Windows 用户强烈建议直接用 AnchorIP V2.0**：
+> **Windows 与 macOS 用户均已推出正式图形客户端 AnchorIP V2.1**：
 > - **新增「免 VPS 极简两跳」**：账密静态住宅代理粘贴即用，**不再强制租用和维护跳板 VPS**（需要白名单时也可一键切三跳并自动 SSH 装 `gost`）；
-> - **与原版 Clash Verge 零冲突共存**：默认独立端口 `17897` 与独立侧车内核，已装原版 Clash Verge Rev 也能放心并行运行；
-> - **内置五项住宅纯净度体检 + 指纹浏览器独立端口池 + Claude Code 防封 Hook**。  
-> **macOS 用户**：macOS 客户端正在规划中，欢迎先去 **[AnchorIP GitHub 仓库](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 点右上角 **⭐ Star / Watch** 订阅发布通知，目前可直接按本文下方的 macOS 手动教程配置。
+> - **Windows / macOS 双平台与原版 Clash Verge 零冲突共存**：默认独立端口 `17897` 与独立侧车内核，已装原版 Clash Verge Rev 也能放心并行运行；
+> - **内置五项住宅纯净度体检 + 指纹浏览器独立端口池 + Claude Code 防封 Hook**（同时提供 Windows PowerShell 与 macOS Bash/Zsh 脚本）。  
+> - **macOS 首次安装提示**：下载 `.dmg`（M1–M4 选 `aarch64.dmg`，Intel 选 `x64.dmg`）拖入「应用程序」后，终端执行 `xattr -cr /Applications/AnchorIP.app` 即可直接打开（[macOS 安装与放行指南](https://anchor-ip.cc/macos-fixed-ip/)）。
 
 <p align="center">
   <picture>
@@ -37,7 +37,7 @@
 | Claude Code / ChatGPT 防止串 IP 封号 | 自行写拦截规则并手动 `curl` 核对 | **一键隔离终端 + Pre-flight 防封 Hook + 四重防泄漏**（Fail-Closed / 阻断 QUIC / Anthropic IPv6 防 502） |
 | 担心与现有 Clash Verge 冲突 | 共用 `7897` 端口容易抢占或覆盖配置 | **独立端口 `:17897` 与独立侧车内核**，一键只读导入原版订阅，零冲突并行 |
 
-👉 **[前往 AnchorIP V2.0 GitHub 仓库（⭐ Star 支持）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · **[下载 V2.0.0 Windows x64 安装包](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** · **[官网直连与免 VPS 教程](https://anchor-ip.cc/no-vps-residential-ip/)** · [继续看 Windows 手动教程](./docs/windows.md)
+👉 **[前往 AnchorIP V2.1 GitHub 仓库（⭐ Star 支持）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · **[下载 V2.1.0（Windows / macOS）](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** · **[官网高速直连下载](https://anchor-ip.cc/download/)** · **[macOS 安装指南](https://anchor-ip.cc/macos-fixed-ip/)** · [继续看手动教程](#方案架构)
 
 客户端免费开源，不绑定任何服务商（免 VPS 模式只需机场订阅 + 账密静态住宅代理；三跳白名单模式另需跳板 VPS）。
 
@@ -46,8 +46,8 @@
 ---
 ## 💻 选择你的系统
 
-- 🍎 **macOS 用户** → 继续阅读本文档
-- 🪟 **Windows 用户** → **[直接用开源客户端 AnchorIP（推荐）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · [下载安装包](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest) · [手动配置 Clash Verge](./docs/windows.md)
+- 🍎 **macOS 用户（M1–M4 / Intel）** → **[直接用开源客户端 AnchorIP V2.1（推荐）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · [下载 .dmg](https://anchor-ip.cc/download/) · [macOS 放行指南](https://anchor-ip.cc/macos-fixed-ip/) · 或继续阅读下方手动教程
+- 🪟 **Windows 用户** → **[直接用开源客户端 AnchorIP V2.1（推荐）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · [下载 .exe](https://anchor-ip.cc/download/) · [手动配置 Clash Verge](./docs/windows.md)
 - 📱 **iOS 用户**(iPhone / iPad)→ [iOS 专版指南](./docs/ios.md)
 - 🤖 **Android 用户** → [Android 专版指南](./docs/android.md)
 - 🌐 **路由器用户**(全屋设备走固定 IP)→ [OpenWrt 旁路由指南](./docs/openwrt.md)
@@ -259,7 +259,7 @@
 
 **客户端**:
 
-- **[AnchorIP 锚点专线（推荐 · Windows 开源图形版）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** - 基于 Clash Verge Rev，原生内置固定住宅 IP 链路、一键部署 VPS 与防串 IP 检查
+- **[AnchorIP 锚点专线（推荐 · Windows & macOS 开源图形版）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** - 基于 Clash Verge Rev，原生内置固定住宅 IP 链路、一键部署 VPS 与防串 IP 检查
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) - 手动配置方案使用此版本（支持 `dialer-proxy`）
 
 ---
@@ -300,7 +300,7 @@
 ### 第二步:VPS 安装 SOCKS5 服务
 
 > [!TIP]
-> **不想手动 SSH 敲命令安装 `gost`？** Windows 用户可以直接在配套开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 里填写 VPS 信息，一键通过本地代理完成 `gost v3` 安装、systemd 守护与端口配置（[下载最新版](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)）。
+> **不想手动 SSH 敲命令安装 `gost`？** Windows 与 macOS 用户可以直接在配套开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 里填写 VPS 信息，一键通过本地代理完成 `gost v3` 安装、systemd 守护与端口配置（[下载最新版](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)）。
 
 本方案使用 **gost v3** 作为 SOCKS5 代理服务,稳定高效。
 
@@ -827,7 +827,7 @@ systemctl status gost
 - ❌ **白名单加的是机场节点 IP** → 机场 IP 每 15 天变化,必须加 VPS IP 才能长期有效
 
 > [!TIP]
-> 以上 5 个坑在 Windows 开源客户端 **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 中均已自动规避，并提供一键固定 IP 保护检查与双源出口实测。
+> 以上 5 个坑在 Windows & macOS 开源客户端 **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 中均已自动规避，并提供一键固定 IP 保护检查与双源出口实测。
 
 ---
 
@@ -867,7 +867,7 @@ done
 
 ### 开源项目致谢
 
-- **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip-clash-verge)** - 本文方案的官方开源桌面客户端（Windows x64，免手写脚本）
+- **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip-clash-verge)** - 本文方案的官方开源桌面客户端（Windows x64 / macOS M1–M4 & Intel，免手写脚本）
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) - 优秀的 Clash 客户端
 - [Mihomo](https://github.com/MetaCubeX/mihomo) - 强大的 Clash 内核
 - [gost](https://github.com/go-gost/gost) - 现代化的代理工具
