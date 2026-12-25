@@ -1,55 +1,61 @@
-# 🌐 美国住宅 IP 稳定访问方案
+# 🌐 美国住宅 IP 稳定访问方案（Clash / v2rayN 搭配固定静态住宅 IP 完整指南）
 
-> 用 **Clash Verge、VPS 跳板和美国住宅 IP** 搭建固定出口，给 Claude Code、ChatGPT 或海外社媒应用单独分流。入口节点可以更换，末端地址能保留多久取决于服务商。固定 IP 不能保证账号状态或免除验证。
+> 无论你用 **Clash Verge Rev / Clash Meta (Mihomo) / v2rayN / Surge**，都可以叠加静态住宅 IP，为 Claude Code、ChatGPT、Cursor、Amazon、TikTok 或海外社媒分配专属固定出口。入口通道可随时切换，末端出口由静态住宅代理保持锁定。
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)
-![Clash](https://img.shields.io/badge/Clash%20Verge%20Rev-supported-green.svg)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
+[![AnchorIP Studio](https://img.shields.io/badge/Recommended%20Client-AnchorIP%20Studio%20(~3.5%20MiB)-2563eb)](https://github.com/caseyjie-create/anchorip-studio)
 
-## 🚀 官方配套图形客户端：AnchorIP V2.3.1 锚点专线（精确固定 IP 锁定 · 免 VPS 1 分钟上手）
+## 🚀 2026 全新官方图形工作台：AnchorIP Studio（~3.5 MiB 纯 Rust · 零冲突共存 · 1 分钟免折腾）
 
-[![AnchorIP Stars](https://img.shields.io/github/stars/caseyjie-create/anchor-ip-clash-verge?style=social)](https://github.com/caseyjie-create/anchor-ip-clash-verge)
-[![AnchorIP Release](https://img.shields.io/github/v/release/caseyjie-create/anchor-ip-clash-verge?label=AnchorIP%20Latest&color=2563eb)](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)
-[![AnchorIP Downloads](https://img.shields.io/github/downloads/caseyjie-create/anchor-ip-clash-verge/total?label=Downloads&color=16a34a)](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases)
+[![AnchorIP Studio Stars](https://img.shields.io/github/stars/caseyjie-create/anchorip-studio?style=social)](https://github.com/caseyjie-create/anchorip-studio)
+[![AnchorIP Studio Release](https://img.shields.io/github/v/release/caseyjie-create/anchorip-studio?label=AnchorIP%20Studio&color=2563eb)](https://github.com/caseyjie-create/anchorip-studio/releases/latest)
+[![Online IP Check](https://img.shields.io/badge/Free%20Tool-IP%20%26%20WebRTC%20Check-059669)](https://anchor-ip.cc/check/)
 
-我把本文的固定住宅 IP 架构、VPS `gost` 一键部署、**精确 IP 锁定自动暂停**、五项双 ISP 体检、指纹浏览器端口池验重、规则模拟与 7×24 健康监控全部做进了开源客户端 **[AnchorIP 锚点专线（GitHub 仓库）](https://github.com/caseyjie-create/anchor-ip-clash-verge)**（支持 **Windows x64 V2.3.1** 与 **macOS Apple Silicon M1–M4 / Intel V2.1.0**，基于 Clash Verge Rev v2.6.0 / Mihomo，GPL-3.0 开源免费）。
+如果你不想每次手动改 Clash YAML、租 VPS 敲 SSH 装 `gost`，或者担心商家悄悄换 IP 导致账号关联封号，现在可以直接使用我 100% 净室重构的新一代开源客户端 **[AnchorIP Studio（GitHub 新主仓）](https://github.com/caseyjie-create/anchorip-studio)**（纯 Rust + Tauri 2，安装包仅 **~3.5 MiB**，支持 Windows 10/11 与 macOS）：
 
 > [!TIP]
-> **Windows（V2.3.1）与 macOS（V2.1.0）均已推出正式图形客户端**：
-> - **默认「免 VPS 极简两跳」**：账密静态住宅代理粘贴即用，**不再强制租用和维护跳板 VPS**（需要白名单时也可一键切三跳并自动 SSH 装 `gost`）；
-> - **V2.3.1 精确 IP 锁定与异常自动暂停**：出口漂移自动切 `REJECT` 并断开存量连接，休眠唤醒与切网自动复检；新增规则模拟器「查询怎么走」、子进程树巡检、智能录制域名、7×24 可用率监控及零依赖 CLI / MCP / 浏览器助手；
-> - **Windows / macOS 双平台与原版 Clash Verge 零冲突共存**：默认独立端口 `17897` 与独立侧车内核，已装原版 Clash Verge Rev 也能放心并行运行；
-> - **macOS 首次安装提示**：下载 V2.1.0 `.dmg`（M1–M4 选 `aarch64.dmg`，Intel 选 `x64.dmg`）拖入「应用程序」后，终端执行 `xattr -cr /Applications/AnchorIP.app` 即可直接打开（[macOS 安装与放行指南](https://anchor-ip.cc/macos-fixed-ip/)）。
+> **为什么直接换用全新 AnchorIP Studio？**
+> - **与现有 Clash Verge / Mihomo / v2rayN 零冲突只读共存**：自动只读识别你电脑上已运行的本地代理端口（`7890 / 7897 / 10808` 等），**绝不修改系统代理或覆盖你原来的 Clash 规则**；
+> - **默认「常规两跳（免买 VPS）」粘贴即用**：自动识别 `socks5://...`、`http://...`、`ip:port:user:pass` 等全部代理格式；需要 IP 白名单时也支持三跳模式；
+> - **Fail-Closed 精确 IP 锁定（毫秒物理熔断）**：一旦住宅出口意外漂移，内存级瞬间切断活跃隧道并拒绝新连接，**绝不降级裸奔暴露真实 IP**；
+> - **38 常用网站 + 16 桌面软件一键勾选（含 Claude 全域名与官方 IPv4 CIDR）**：云端/本地实时热更，日常浏览器装扩展即生效；
+> - **全套防关联与验货利器**：双源五项双 ISP 体检、**一键导出售后退货举证 PNG**、独立 Chrome / Camoufox 隔离空间（WebRTC 防漏 + 时区对齐 + 24h 防串号冷却锁）、AdsPower / 比特浏览器一键推送、每日流量防偷跑熔断与 `anchor run -- claude` 终端伴侣。
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./docs/anchorip-cockpit-dark-v231.png">
-    <source media="(prefers-color-scheme: light)" srcset="./docs/anchorip-cockpit-v231.png">
-    <img src="./docs/anchorip-cockpit-v231.png" alt="AnchorIP V2.3.1 总览驾驶舱：精确 IP 锁定摘要条、全球固定 IP 航线地图、A+ 98 分双 ISP 体检、五重防泄漏与零冲突共存">
-  </picture>
+  <a href="https://github.com/caseyjie-create/anchorip-studio">
+    <img src="https://raw.githubusercontent.com/caseyjie-create/anchorip-studio/main/docs/assets/dashboard-dark.png" alt="AnchorIP Studio UI 3.0 全球固定 IP 航线图、A+ 双 ISP 体检与隔离工作空间">
+  </a>
 </p>
 
-| 常见麻烦步骤 | 本文手动配置（原版 Clash Verge） | AnchorIP V2.3.1 开源客户端（图形化一键完成） |
+| 常见痛点 | 手动改 Clash Verge / 敲 SSH | AnchorIP Studio（全新净室 Rust 版，~3.5 MiB） |
 | --- | --- | --- |
-| 防止供应商悄悄换出口 IP | 只能手动查 IP，漂移后无法自动阻断 | **精确 IP 锁定 / 地区锁定**：双源实测偏离基准自动切 `REJECT` 暂停保护，唤醒切网自动复检 |
-| 不想额外买 VPS / 敲 SSH 装 `gost` | 必须租 VPS、手动登录、敲命令配 systemd | **默认「免 VPS 极简两跳」**粘贴住宅代理 1 分钟可用；三跳模式内置一键 SSH 自动部署 `gost` |
-| 验证真双 ISP 住宅与浏览器真实出口 | 逐个打开第三方查 IP 网站比对 | **内置五项住宅纯净度体检**（双 ISP / 黑名单 / 双源交叉 / 时区）+ 免费 [anchor-ip.cc/check/](https://anchor-ip.cc/check/) 浏览器出口核验 |
-| AdsPower / 比特浏览器 / 小火箭多账号同出口 | 手写多条 `listeners` 与进程规则，难查重复 IP | **ProxyCat 级独立端口池（`:18101+`）**，**一键批量体检并标红重复出口**，「仅独立已验」导出、验收单 PNG 与手机扫码 |
-| 排查规则命中、子进程走偏与线路可用率 | 手翻日志猜规则，缺少长期在线率统计 | **规则模拟器「查询怎么走」+ 保存前影响预检 + 子进程树巡检 + 智能录制域名 + 7×24 健康与到期账本** |
-| Claude Code / ChatGPT / 多项目开发防封 | 自行写拦截规则并手动 `curl` 核对 | **一键隔离终端 + Pre-flight 防封 Hook + 配套 `anchor CLI` / `MCP` / 浏览器助手** + 五重防泄漏护盾 |
-| 担心与现有 Clash Verge 冲突 | 共用 `7897` 端口容易抢占或覆盖配置 | **独立端口 `:17897` 与独立侧车内核**，一键只读导入原版订阅，零冲突并行 |
+| 与现有 Clash / v2rayN 共存 | 改写系统代理、抢端口、易搞坏原有规则 | **只读自动识别已有代理端口**，零冲突并行 |
+| 不想额外买 VPS / 敲 SSH | 必须买 VPS 并手动维护 `gost` | **默认「常规两跳」粘贴即用**，免买跳板 VPS |
+| 防止商家悄悄换 IP 导致封号 | 只能人工查 IP，漂移后账号直接暴露 | **精确 IP 锁毫秒级物理切断** + 远程 Webhook 告警 |
+| 验货真双 ISP & 找商家换货 | 逐个开查 IP 网站，退货缺凭证 | **双源五项体检 + 核心 6 站拨测 + 一键售后举证 PNG** |
+| Claude / ChatGPT / 多店铺防关联 | 手写规则漏域名、共用浏览器 Cookie | **38 站一键勾选（含 Claude 官方 CIDR）+ 独立隔离浏览器 + 24h 防串号锁** |
+| AdsPower / 比特浏览器多账号 | 手写端口易撞同出口或同 `/24` C 段 | **本地 API 一键推送连续端口池 + 自动标红重复与 `/24` 碰撞** |
 
-👉 **[前往 AnchorIP GitHub 仓库（⭐ Star 支持）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · **[下载 Windows V2.3.1 安装包](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)** · **[官网高速直连（含 macOS V2.1.0）](https://anchor-ip.cc/download/)** · **[免费浏览器 IP / WebRTC 检测](https://anchor-ip.cc/check/)** · [继续看手动教程](#方案架构)
-
-客户端免费开源，不绑定任何服务商（免 VPS 模式只需机场订阅 + 账密静态住宅代理；三跳白名单模式另需跳板 VPS）。
-
-**机场怎么选？** [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，已有可用订阅可以直接跳过购买。TAG 覆盖 133 个地区、236 条线路（以后台为准）；机场只负责第一跳，账号的固定出口由最后一跳的美国住宅代理提供。部分链接为邀请或推广链接，作者可能获得返佣。
+👉 **[前往 AnchorIP Studio 新主仓（⭐ Star 支持）](https://github.com/caseyjie-create/anchorip-studio)** · **[官网介绍与下载](https://anchor-ip.cc)** · **[免费在线 IP / 双 ISP / WebRTC 检测](https://anchor-ip.cc/check/)** · [继续看下方手动原理教程](#方案架构)
 
 ---
+
+### 🧭 本文配套静态住宅 IP 与工具参考（实测可用）
+
+已有任意静态住宅代理或 VPS 均可直接沿用，无需重复购买；如正在选型，可按用途参考以下实测合作渠道（部分为推广链接，与软件内客观体检结果严格分离）：
+
+- **静态住宅 IP（首选主力）**：[**IPDeep 独享静态 ISP（$3.20/月起 · 支付宝/微信）**](https://api.anchor-ip.cc/go/ipdeep?src=gh_guide&pos=guide_top) — 多地区原生双 ISP，免 VPS 两跳与端口池主力推荐
+- **静态住宅 IP（高性价比）**：[**Cliproxy 长效静态 ISP（$1.80/IP 起）**](https://api.anchor-ip.cc/go/cliproxy?src=gh_guide&pos=guide_top) · [**MarsProxies（$2.99 单 IP 试水）**](https://api.anchor-ip.cc/go/marsproxies?src=gh_guide&pos=guide_top) · [**IPRoyal（不限流量）**](https://api.anchor-ip.cc/go/iproyal?src=gh_guide&pos=guide_top)
+- **多账号指纹浏览器**：[**AdsPower（原生适配 AnchorIP 端口池一键推送）**](https://api.anchor-ip.cc/go/adspower?src=gh_guide&pos=guide_top)
+- **跳板 VPS（仅白名单三跳按需）**：[**RackNerd 年付 KVM**](https://api.anchor-ip.cc/go/racknerd?src=gh_guide&pos=guide_top) · [**搬瓦工 BandwagonHost**](https://api.anchor-ip.cc/go/bandwagonhost?src=gh_guide&pos=guide_top)
+
+---
+
 ## 💻 选择你的系统
 
-- 🍎 **macOS 用户（M1–M4 / Intel）** → **[直接用开源客户端 AnchorIP V2.1.0（推荐）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · [下载 .dmg](https://anchor-ip.cc/download/) · [macOS 放行指南](https://anchor-ip.cc/macos-fixed-ip/) · 或继续阅读下方手动教程
-- 🪟 **Windows 用户** → **[直接用开源客户端 AnchorIP V2.3.1（推荐）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** · [下载 .exe](https://anchor-ip.cc/download/) · [手动配置 Clash Verge](./docs/windows.md)
+- 🍎 **macOS 用户（M1–M4 / Intel）** → **[直接用开源客户端 AnchorIP V2.1.0（推荐）](https://github.com/caseyjie-create/anchorip-studio)** · [下载 .dmg](https://anchor-ip.cc/download/) · [macOS 放行指南](https://anchor-ip.cc/macos-fixed-ip/) · 或继续阅读下方手动教程
+- 🪟 **Windows 用户** → **[直接用开源客户端 AnchorIP V2.3.1（推荐）](https://github.com/caseyjie-create/anchorip-studio)** · [下载 .exe](https://anchor-ip.cc/download/) · [手动配置 Clash Verge](./docs/windows.md)
 - 📱 **iOS 用户**(iPhone / iPad)→ [iOS 专版指南](./docs/ios.md)
 - 🤖 **Android 用户** → [Android 专版指南](./docs/android.md)
 - 🌐 **路由器用户**(全屋设备走固定 IP)→ [OpenWrt 旁路由指南](./docs/openwrt.md)
@@ -117,8 +123,8 @@
 
 **我用的是 Racknerd 的特价 KVM VPS**,年付 $10-15,纽约/洛杉矶机房任选。配置 1GB 内存就够用,它只负责做中转,不吃资源。
 
-- [RackNerd](https://my.racknerd.com/aff.php?aff=19430)：上文是我用的特价套餐，购买前请核对当前价格。
-- [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)：想自己选择美国机房、用 KiwiVM 管理跳板，可以考虑这家。选定机房后核对流量和续费价。
+- [RackNerd](https://api.anchor-ip.cc/go/racknerd?src=gh_guide&pos=guide_body)：上文是我用的特价套餐，购买前请核对当前价格。
+- [搬瓦工（BandwagonHost）](https://api.anchor-ip.cc/go/bandwagonhost?src=gh_guide&pos=guide_body)：想自己选择美国机房、用 KiwiVM 管理跳板，可以考虑这家。选定机房后核对流量和续费价。
 
 推荐原因:
 - ✅ 便宜(一年不到 100 元人民币)
@@ -130,7 +136,7 @@
 
 **我用的是 Cliproxy 的静态长效 ISP 住宅 IP**,$3.8 起/月,IP 在有效期内固定不变,是真实住宅网络的 IP,质量纯净。
 
-👉 **[Cliproxy 官网](https://share.cliproxy.com/share/l1bvl4pxt)**
+👉 **[Cliproxy 官网](https://api.anchor-ip.cc/go/cliproxy?src=gh_guide&pos=guide_body)**
 
 *通过此链接注册可享邀请返利*
 
@@ -233,8 +239,8 @@
 ### 你需要准备
 
 - ✅ 一个**机场订阅**(用于翻墙的底层通道)→ [WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)，任选其一
-- ✅ 一台有固定公网 IP 的**美国 VPS** → [RackNerd](https://my.racknerd.com/aff.php?aff=19430) 或 [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)
-- ✅ 一个**美国住宅代理 IP**(静态长效 ISP)→ [推荐 Cliproxy](https://share.cliproxy.com/share/l1bvl4pxt)
+- ✅ 一台有固定公网 IP 的**美国 VPS** → [RackNerd](https://api.anchor-ip.cc/go/racknerd?src=gh_guide&pos=guide_body) 或 [搬瓦工（BandwagonHost）](https://api.anchor-ip.cc/go/bandwagonhost?src=gh_guide&pos=guide_body)
+- ✅ 一个**美国住宅代理 IP**(静态长效 ISP)→ [推荐 Cliproxy](https://api.anchor-ip.cc/go/cliproxy?src=gh_guide&pos=guide_body)
 - ✅ **Clash Verge Rev**(Mihomo 内核,支持 dialer-proxy)
 
 ### 推荐服务商
@@ -248,20 +254,20 @@
 
 **VPS(做跳板用)**:
 
-- [Racknerd](https://my.racknerd.com/aff.php?aff=19430) - 年付 $10-15 特价套餐,做跳板足够 ⭐ 个人自用推荐
-- [搬瓦工](https://bandwagonhost.com/aff.php?aff=85555) 适合想自己管理美国 VPS 跳板的读者。可选洛杉矶等美国机房，通过 KiwiVM 面板管理服务器。选套餐时先核对机房、月流量和续费价，开通后把 VPS 的公网 IP 加入住宅代理白名单。
-- [Evoxt](https://console.evoxt.com/aff.php?aff=6003) 和 [丽萨主机 LisaHost](https://lisahost.com/aff.php?aff=18543) 也可以作为跳板备选。先核对机房、流量和续费价格，再决定是否需要中转。
+- [Racknerd](https://api.anchor-ip.cc/go/racknerd?src=gh_guide&pos=guide_body) - 年付 $10-15 特价套餐,做跳板足够 ⭐ 个人自用推荐
+- [搬瓦工](https://api.anchor-ip.cc/go/bandwagonhost?src=gh_guide&pos=guide_body) 适合想自己管理美国 VPS 跳板的读者。可选洛杉矶等美国机房，通过 KiwiVM 面板管理服务器。选套餐时先核对机房、月流量和续费价，开通后把 VPS 的公网 IP 加入住宅代理白名单。
+- [Evoxt](https://api.anchor-ip.cc/go/evoxt?src=gh_guide&pos=guide_body) 和 [丽萨主机 LisaHost](https://api.anchor-ip.cc/go/lisahost?src=gh_guide&pos=guide_body) 也可以作为跳板备选。先核对机房、流量和续费价格，再决定是否需要中转。
 
 **住宅代理(最终出口)**:
 
-- [Cliproxy](https://share.cliproxy.com/share/l1bvl4pxt) - 静态长效 ISP,$3.8 起/月 ⭐ 个人自用推荐
-- [MarsProxies](https://marsproxies.com/r/159984) · [IPRoyal](https://iproyal.cn/?r=1910215) · [IPFoxy](https://www.ipfoxy.com/invite/rqnbM8) · [Webshare](https://www.webshare.io/?referral_code=7dfne5i2b0gk)
+- [Cliproxy](https://api.anchor-ip.cc/go/cliproxy?src=gh_guide&pos=guide_body) - 静态长效 ISP,$3.8 起/月 ⭐ 个人自用推荐
+- [MarsProxies](https://api.anchor-ip.cc/go/marsproxies?src=gh_guide&pos=guide_body) · [IPRoyal](https://api.anchor-ip.cc/go/iproyal?src=gh_guide&pos=guide_body) · [IPFoxy](https://api.anchor-ip.cc/go/ipfoxy?src=gh_guide&pos=guide_body) · [Webshare](https://api.anchor-ip.cc/go/webshare?src=gh_guide&pos=guide_body)
 
 需要固定出口时，请先确认选择的是静态住宅或 ISP 套餐，核对 IP 保留周期、目标地区和代理协议。可参考[静态住宅 IP 选择指南](https://anchor-ip.cc/residential-ip/)。
 
 **客户端**:
 
-- **[AnchorIP 锚点专线（推荐 · Windows & macOS 开源图形版）](https://github.com/caseyjie-create/anchor-ip-clash-verge)** - 基于 Clash Verge Rev，原生内置固定住宅 IP 链路、一键部署 VPS 与防串 IP 检查
+- **[AnchorIP 锚点专线（推荐 · Windows & macOS 开源图形版）](https://github.com/caseyjie-create/anchorip-studio)** - 基于 Clash Verge Rev，原生内置固定住宅 IP 链路、一键部署 VPS 与防串 IP 检查
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) - 手动配置方案使用此版本（支持 `dialer-proxy`）
 
 ---
@@ -286,7 +292,7 @@
 
 下列菜单以 RackNerd 为例。选择搬瓦工时，在其套餐页选择美国机房，取得服务器公网 IP 后即可接着做 SSH 和白名单配置。
 
-1. 访问 **[Racknerd 官网](https://my.racknerd.com/aff.php?aff=19430)**,进入 KVM VPS 页面
+1. 访问 **[Racknerd 官网](https://api.anchor-ip.cc/go/racknerd?src=gh_guide&pos=guide_body)**,进入 KVM VPS 页面
 2. 选择 KVM VPS 特价套餐(Special Offers 或 Black Friday Specials 页面)
 3. 机房选择美国任一机房
 4. 系统选择 **Ubuntu 22.04 LTS 64-bit**(后续教程基于此系统)
@@ -302,7 +308,7 @@
 ### 第二步:VPS 安装 SOCKS5 服务
 
 > [!TIP]
-> **不想手动 SSH 敲命令安装 `gost`？** Windows 与 macOS 用户可以直接在配套开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 里填写 VPS 信息，一键通过本地代理完成 `gost v3` 安装、systemd 守护与端口配置（[下载最新版](https://github.com/caseyjie-create/anchor-ip-clash-verge/releases/latest)）。
+> **不想手动 SSH 敲命令安装 `gost`？** Windows 与 macOS 用户可以直接在配套开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchorip-studio)** 里填写 VPS 信息，一键通过本地代理完成 `gost v3` 安装、systemd 守护与端口配置（[下载最新版](https://github.com/caseyjie-create/anchorip-studio/releases/latest)）。
 
 本方案使用 **gost v3** 作为 SOCKS5 代理服务,稳定高效。
 
@@ -421,7 +427,7 @@ curl -x "socks5h://YOUR_USER:YOUR_PASSWORD@<YOUR_VPS_IP>:1080" https://api.ipify
 ### 第五步:Clash Verge 配置
 
 > [!TIP]
-> **不想手写 JS 覆写脚本、担心更新订阅后规则失效或串 IP？** 配套开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 已把下方的三层链式代理、AI/社媒预设规则库、按应用分流和严格防泄漏全部做成可视化界面，支持只读导入本机 Clash Verge 订阅（[查看 GitHub 仓库](https://github.com/caseyjie-create/anchor-ip-clash-verge)）。
+> **不想手写 JS 覆写脚本、担心更新订阅后规则失效或串 IP？** 配套开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchorip-studio)** 已把下方的三层链式代理、AI/社媒预设规则库、按应用分流和严格防泄漏全部做成可视化界面，支持只读导入本机 Clash Verge 订阅（[查看 GitHub 仓库](https://github.com/caseyjie-create/anchorip-studio)）。
 
 #### 5.1 必须确认的基础设置
 
@@ -800,8 +806,8 @@ systemctl status gost
 | 项目 | 费用 | 频率 | 年化成本 |
 |------|------|------|----------|
 | [机场订阅(WgetCloud)](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) / [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)（任选一家） | WgetCloud 示例：~$10-15 | 月 | ~$120-180（示例） |
-| [VPS(Racknerd 1GB)](https://my.racknerd.com/aff.php?aff=19430) | **$10-15** | **年** | **~$10-15** ⭐ |
-| [住宅代理(Cliproxy 静态 ISP)](https://share.cliproxy.com/share/l1bvl4pxt) | $3.8+ | 月 | ~$45+ |
+| [VPS(Racknerd 1GB)](https://api.anchor-ip.cc/go/racknerd?src=gh_guide&pos=guide_body) | **$10-15** | **年** | **~$10-15** ⭐ |
+| [住宅代理(Cliproxy 静态 ISP)](https://api.anchor-ip.cc/go/cliproxy?src=gh_guide&pos=guide_body) | $3.8+ | 月 | ~$45+ |
 | **总计** | | | **~$175-240 / 年** |
 
 机场费用按 WgetCloud 示例估算。若选 TAG，请用所选套餐的实际价格替换这一项，两家不用重复计费。VPS 按 RackNerd 特价示例估算，搬瓦工请按所选套餐另算。
@@ -829,7 +835,7 @@ systemctl status gost
 - ❌ **白名单加的是机场节点 IP** → 机场 IP 每 15 天变化,必须加 VPS IP 才能长期有效
 
 > [!TIP]
-> 以上 5 个坑在 Windows & macOS 开源客户端 **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 中均已自动规避，并提供一键固定 IP 保护检查与双源出口实测。
+> 以上 5 个坑在 Windows & macOS 开源客户端 **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchorip-studio)** 中均已自动规避，并提供一键固定 IP 保护检查与双源出口实测。
 
 ---
 
@@ -864,12 +870,12 @@ done
 部分链接为邀请或推广链接，作者可能获得返佣。
 
 - 🛰️ **机场（任选一家）**：[WgetCloud](https://invite.wgetcloud.ltd/auth/register?code=4YxbYf) 或 [TAG Internet](https://tagss.pro/#/auth/keFKrLkg)
-- 🏠 **美国住宅 IP**:[Cliproxy 静态长效 ISP](https://share.cliproxy.com/share/l1bvl4pxt)
-- 🖥️ **VPS(跳板)**:[RackNerd](https://my.racknerd.com/aff.php?aff=19430) 或 [搬瓦工（BandwagonHost）](https://bandwagonhost.com/aff.php?aff=85555)
+- 🏠 **美国住宅 IP**:[Cliproxy 静态长效 ISP](https://api.anchor-ip.cc/go/cliproxy?src=gh_guide&pos=guide_body)
+- 🖥️ **VPS(跳板)**:[RackNerd](https://api.anchor-ip.cc/go/racknerd?src=gh_guide&pos=guide_body) 或 [搬瓦工（BandwagonHost）](https://api.anchor-ip.cc/go/bandwagonhost?src=gh_guide&pos=guide_body)
 
 ### 开源项目致谢
 
-- **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchor-ip-clash-verge)** - 本文方案的官方开源桌面客户端（Windows x64 / macOS M1–M4 & Intel，免手写脚本）
+- **[AnchorIP 锚点专线](https://github.com/caseyjie-create/anchorip-studio)** - 本文方案的官方开源桌面客户端（Windows x64 / macOS M1–M4 & Intel，免手写脚本）
 - [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) - 优秀的 Clash 客户端
 - [Mihomo](https://github.com/MetaCubeX/mihomo) - 强大的 Clash 内核
 - [gost](https://github.com/go-gost/gost) - 现代化的代理工具
@@ -880,7 +886,7 @@ done
 
 欢迎提 Issue 和 PR。如有配置经验或踩坑心得,欢迎分享。
 
-如果这份文档对你有帮助，欢迎同时给本指南与配套开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchor-ip-clash-verge)** 点个 ⭐ Star 支持一下！
+如果这份文档对你有帮助，欢迎同时给本指南与配套开源客户端 **[AnchorIP](https://github.com/caseyjie-create/anchorip-studio)** 点个 ⭐ Star 支持一下！
 
 ---
 
