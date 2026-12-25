@@ -1,12 +1,12 @@
-# 🌐 美国住宅 IP 稳定访问方案（Clash / v2rayN 搭配固定静态住宅 IP 完整指南）
+# 🌐 固定IP 分流与美国静态住宅IP 稳定访问方案（Clash / v2rayN 搭配固定IP 完整指南）
 
-> 无论你用 **Clash Verge Rev / Clash Meta (Mihomo) / v2rayN / Surge**，都可以叠加静态住宅 IP，为 Claude Code、ChatGPT、Cursor、Amazon、TikTok 或海外社媒分配专属固定出口。入口通道可随时切换，末端出口由静态住宅代理保持锁定。
+> 无论你用 **Clash Verge Rev / Clash Meta (Mihomo) / v2rayN / Surge**，都可以叠加静态住宅IP 实现精准固定IP 分流，为 Claude / Claude Code、ChatGPT、Cursor、跨境电商（Amazon / Shopify）、TikTok Shop 或海外社媒账号分配锁死的纯净固定出口。入口通道可随时切换，末端出口由静态住宅IP 代理保持锁定。
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
 [![AnchorIP Studio](https://img.shields.io/badge/Recommended%20Client-AnchorIP%20Studio%20(~3.5%20MiB)-2563eb)](https://github.com/caseyjie-create/anchorip-studio)
 
-## 🚀 2026 全新官方图形工作台：AnchorIP Studio（~3.5 MiB 纯 Rust · 零冲突共存 · 1 分钟免折腾）
+## 🚀 2026 全新开源固定IP 分流工作台：AnchorIP Studio（~3.5 MiB 纯 Rust · 零冲突共存 · 1 分钟免折腾）
 
 [![AnchorIP Studio Stars](https://img.shields.io/github/stars/caseyjie-create/anchorip-studio?style=social)](https://github.com/caseyjie-create/anchorip-studio)
 [![AnchorIP Studio Release](https://img.shields.io/github/v/release/caseyjie-create/anchorip-studio?label=AnchorIP%20Studio&color=2563eb)](https://github.com/caseyjie-create/anchorip-studio/releases/latest)
@@ -41,7 +41,7 @@
 
 ---
 
-### 🧭 本文配套静态住宅 IP 与工具参考（实测可用）
+### 🧭 本文配套静态住宅IP 与固定IP 工具参考（实测可用）
 
 已有任意静态住宅代理或 VPS 均可直接沿用，无需重复购买；如正在选型，可按用途参考以下实测合作渠道（部分为推广链接，与软件内客观体检结果严格分离）：
 
